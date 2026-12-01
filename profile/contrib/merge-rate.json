@@ -1,6 +1,6 @@
 {
-  "landed": 275,
-  "declined": 24,
+  "landed": 277,
+  "declined": 25,
   "rate": 92,
   "declinedPulls": [
     "https://github.com/openai/codex/pull/8348",
@@ -23,6 +23,7 @@
     "https://github.com/pingdotgg/t3code/pull/30801",
     "https://github.com/mui/material-ui/pull/49738",
     "https://github.com/pingdotgg/t3code/pull/33802",
+    "https://github.com/mui/material-ui/pull/49836",
     "https://github.com/Effect-TS/effect/pull/10837",
     "https://github.com/solidjs/solid/pull/5169",
     "https://github.com/solidjs/solid/pull/5172",
