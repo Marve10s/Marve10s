@@ -28,6 +28,7 @@ const CONTRIBUTIONS = [
   { owner: "ianstormtaylor", repo: "slate", logo: "slate.png" },
   { owner: "immerjs", repo: "immer" },
   { owner: "floating-ui", repo: "floating-ui" },
+  { owner: "margelo", repo: "nitro-ui" },
   { owner: "alchemy-run", repo: "distilled" },
   { owner: "mui", repo: "material-ui" },
   { owner: "withastro", repo: "astro" },

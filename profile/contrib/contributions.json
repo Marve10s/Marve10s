@@ -1,7 +1,7 @@
 [
   {
     "fullName": "Effect-TS/effect",
-    "stars": 17813,
+    "stars": 17816,
     "prs": 114,
     "pulls": [
       {
@@ -24,7 +24,7 @@
   },
   {
     "fullName": "pingdotgg/t3code",
-    "stars": 87027,
+    "stars": 87282,
     "prs": 43,
     "pulls": [
       {
@@ -47,7 +47,7 @@
   },
   {
     "fullName": "solidjs/solid",
-    "stars": 37068,
+    "stars": 37073,
     "prs": 37,
     "pulls": [
       {
@@ -70,7 +70,7 @@
   },
   {
     "fullName": "Emanuele-web04/synara",
-    "stars": 2401,
+    "stars": 2406,
     "prs": 36,
     "pulls": [
       {
@@ -115,8 +115,31 @@
     "image": "data:image/png;base64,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"
   },
   {
+    "fullName": "margelo/nitro-ui",
+    "stars": 1316,
+    "prs": 5,
+    "pulls": [
+      {
+        "title": "fix(cli): reject module names that become a reserved word in generated code",
+        "number": 883,
+        "mergedAt": "2026-12-02T11:30:26Z"
+      },
+      {
+        "title": "fix(bundler): inline Platform.select before the React Compiler in release builds",
+        "number": 873,
+        "mergedAt": "2026-12-02T07:29:50Z"
+      },
+      {
+        "title": "fix(ffigen): resolve typedef names in opaque pointer types",
+        "number": 876,
+        "mergedAt": "2026-12-01T22:02:05Z"
+      }
+    ],
+    "image": "data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIAFAAUAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APn+iiigAooooAKKKKACiiigAp8X+uT/AHhTKfF/rk/3hQAyiiigCyun3j6bJqKW8jWccgieYDKq5GQD6ZqtX0J+zvY2upeGPEtle28dxbTTRpJFIuVYFW4Ncf8AFL4Q3Xg+WTVtHWS50Njlh957U+jeq+jfgfUgHldFFFABVmXT7yHT7e/lt5EtLh3SGVhhZCuN2PXG4fnXqXwr+Dtx4qaLWddSS30UHMcXKvdfT0T379vUdF+0fa29jp/hO1tYUht4RcpHHGuFVQIsACgDwKnxf65P94Uynxf65P8AeFADKKKKAPoz9mn/AJAuv/8AXxF/6C1e4yRpNE8UqK8bgqysMhgeoI9K8O/Zp/5Auv8A/XxF/wCgtXudAHzb8Vvgu+kedr3heBpNP5e4slyWg9WT1T26j6dPN/AEugReNtNbxLB5umGTa4Y4RWP3Wcd1Bxkenr0P21XhHxW+Cou/P1/wpbhZ+XudPjGBJ6tGOx9V79ueCAe6oEWNRGAEAAUL0A9q8E/aZ/1Phj/euv8A2lXQfAzx62vaI3hzUpD/AGppqYj3/elhHA/FeAfbHvXP/tM/6nwx/vXX/tKgD59p8X+uT/eFMp8X+uT/AHhQAyiiigD6M/Zp/wCQLr//AF8Rf+gtXudfE3hbx/4j8GwXEOh3qW8dwweUNCj5IGB94HHWt/8A4Xn8QP8AoMRf+AcP/wATQB9dUV8i/wDC8/iB/wBBiL/wDh/+Jo/4Xn8QP+gxF/4Bw/8AxNAHuHjP4dTNrkHjLwh5dr4itX8x4fux3o/iVvRiMjPfPPqPO/j5rEOu6F4Sv4UeIubpZYZBh4ZB5QZGHYggiuT/AOF5/ED/AKDEX/gHD/8AE1zPibxnrfi94X1m5jmaIsylIEj5YKCTtAycKoyfQUAYFPi/1yf7wplPi/1yf7woAZRRRQAUUUUAFFFFABRRRQAU+L/XJ/vCmU+L/XJ/vCgD/9k="
+  },
+  {
     "fullName": "sharkdp/bat",
-    "stars": 61688,
+    "stars": 61703,
     "prs": 4,
     "pulls": [
       {
@@ -139,7 +162,7 @@
   },
   {
     "fullName": "react/react-native",
-    "stars": 127036,
+    "stars": 127035,
     "prs": 3,
     "pulls": [
       {
@@ -161,7 +184,7 @@
   },
   {
     "fullName": "alchemy-run/alchemy",
-    "stars": 2182,
+    "stars": 2220,
     "prs": 3,
     "pulls": [
       {
@@ -184,7 +207,7 @@
   },
   {
     "fullName": "withastro/astro",
-    "stars": 64416,
+    "stars": 64426,
     "prs": 2,
     "pulls": [
       {
@@ -256,7 +279,7 @@
   },
   {
     "fullName": "react-hook-form/react-hook-form",
-    "stars": 44928,
+    "stars": 44927,
     "prs": 1,
     "pulls": [
       {
@@ -269,7 +292,7 @@
   },
   {
     "fullName": "trpc/trpc",
-    "stars": 40971,
+    "stars": 40979,
     "prs": 1,
     "pulls": [
       {
@@ -282,7 +305,7 @@
   },
   {
     "fullName": "floating-ui/floating-ui",
-    "stars": 32903,
+    "stars": 32904,
     "prs": 1,
     "pulls": [
       {
@@ -321,21 +344,21 @@
   },
   {
     "fullName": "oxc-project/oxc",
-    "stars": 23721,
+    "stars": 23724,
     "prs": 1,
     "pulls": [],
     "image": "data:image/jpeg;base64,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"
   },
   {
     "fullName": "e2e-inc/e2e",
-    "stars": 14602,
+    "stars": 14614,
     "prs": 1,
     "pulls": [],
     "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAACvUlEQVR4nOyZTUgUYRjH/7Ot+blUZhBiBhWRYocMBJVgO1QH6WIdQg/bNdhj1KWCiAjq0i0i+jgUQRB93LKCjNA+ILNMjb5HyWCXDWNZc7PdcOQ/NJs5xuzUO7PP/5nD89O9/Hj3eefl3WB1JItCSoCNCIuwCIuwCIuwCIuwCIuwCIuwCIuwCIuwb4SDbNxK9i9vkDSNnUeFj+9Gx2aCXW70Inqa4FFhTUNAmeWVGXZhhu/2I/6VYJehEXauRXPpXjrcgDXVBKMeDGJ4lGBNXQ1a6wlG6TF09RE8scLtLdjRQjBq/4U/CjetxeGO3O9FV5/McD5mOPDPXr/ZbH4+rOgMLy5H6UKCUeMppCYJ1pQVY1EZwajJ70gkCYrP8JFObN1AcJabj3H0CkFZ4coQaqoIzrKkgp36M6xs8r/CT98iuIDgLP3v2aksfPY29BhCpbnv1fEUwWcrDODQLqxaTjBqy0FVhAtuhl0Rdu3UoOrBo7YKRdZZGYkjPUXw3wzrcXZAtA3bGgl2uT+AE9cIHhL+tWqXoXE1wS56jJ23ZljluL7C7z7j0SuCXd6MsfPWptWwEiVFBKNe6phIE/y3wqf2zHLwGHT/vkpmeJYZlk0rH5vWgYsoL849ePj2pBVtQ/M6grPcG8CZWwRlV7huBcLrCc4y9oWdzLBCM6zH8PwDwVlG416Y4ZlnaSh330okkfxGsKaiBJXW+7qJNGLz/kXqP6+weemxs9Wk6WffeVzqJljT3oxjEYJRd54hcpLgiRnWNPu/zPGvOT6sqHABbVozz+Vu9A6bNP08ec3ut/QMYe85glGfEuy8smmZ2d6EjfO+AHjxEVd7CN5aYTOb6tEZJtjl+kPXhWWG8zTDZmUymPpBsEsmww6enWHVUnBfaREWYREWYREWYREWYREWYREWYREWYREWYf8J/xwAB5WbUZdw5rQAAAAASUVORK5CYII="
   },
   {
     "fullName": "rolldown/rolldown",
-    "stars": 14129,
+    "stars": 14133,
     "prs": 1,
     "pulls": [
       {
@@ -361,7 +384,7 @@
   },
   {
     "fullName": "voidzero-dev/vite-plus",
-    "stars": 6728,
+    "stars": 6729,
     "prs": 1,
     "pulls": [
       {
@@ -400,7 +423,7 @@
   },
   {
     "fullName": "alchemy-run/distilled",
-    "stars": 558,
+    "stars": 557,
     "prs": 1,
     "pulls": [
       {
@@ -413,7 +436,7 @@
   },
   {
     "fullName": "Effect-TS/tsgo",
-    "stars": 358,
+    "stars": 359,
     "prs": 1,
     "pulls": [
       {
