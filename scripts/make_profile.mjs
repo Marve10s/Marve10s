@@ -14,8 +14,9 @@ fs.mkdirSync(CACHE, { recursive: true });
 const OWNER = 'Marve10s';
 const RAW = 'https://raw.githubusercontent.com';
 
-const THEME = { bg: '#000000', title: '#F4F2EC', soft: '#A8A59D', dim: '#6D6A64', border: '#232323', chip: '#111111' };
-const NEUTRAL_GLOW = '#CFCBC2';
+const THEME = { bg: '#1B0B2E', title: '#FFF1DC', soft: '#CFBBDD', dim: '#9A86B4', border: '#3F2763', chip: '#2B1547' };
+const NEUTRAL_GLOW = '#FF9CCC';
+const GTA = { pink: '#FF5FAE', hot: '#FF6FB5', orange: '#FFB14D', teal: '#4FE0E6', violet: '#BD84FF', ink: '#1B0B2E', outline: '#2A0B40', shade: '#120520' };
 
 const fontPath = (pkg, file) => path.join(HERE, 'node_modules', '@fontsource', pkg, 'files', file);
 const parseFont = (file) => {
@@ -24,9 +25,10 @@ const parseFont = (file) => {
 };
 const font = (pkg, file) => parseFont(fontPath(pkg, file));
 const PIXEL = parseFont(path.join(HERE, 'fonts', 'GeistPixel-Grid.ttf'));
-const REG = font('geist-sans', 'geist-sans-latin-400-normal.woff');
-const SANS = font('geist-sans', 'geist-sans-latin-500-normal.woff');
-const BOLD = font('geist-sans', 'geist-sans-latin-600-normal.woff');
+const REG = font('overpass', 'overpass-latin-400-normal.woff');
+const SANS = font('overpass', 'overpass-latin-500-normal.woff');
+const BOLD = font('overpass', 'overpass-latin-800-normal.woff');
+const BLACK = font('overpass', 'overpass-latin-900-italic.woff');
 const monoWoff2 = fs.readFileSync(fontPath('geist-mono', 'geist-mono-latin-500-normal.woff2')).toString('base64');
 const ICONS = JSON.parse(fs.readFileSync(path.join(HERE, 'icons.json'), 'utf8'));
 
@@ -90,6 +92,39 @@ function star(x, y, r, fill) {
   }
   return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
 }
+
+
+function palm({ x, y, h, lean = 0, s = 1, fill = GTA.shade, seed = 7, opacity = 1 }) {
+  const random = seeded(seed);
+  const top = [x + lean, y - h], mid = [x + lean * 0.15 + h * 0.06 * Math.sign(lean || 1), y - h * 0.55];
+  const at = (t) => [0, 1].map((k) => (1 - t) ** 2 * [x, y][k] + 2 * (1 - t) * t * mid[k] + t * t * top[k]);
+  const trunkSide = (sign) => Array.from({ length: 13 }, (_, i) => {
+    const t = sign > 0 ? i / 12 : 1 - i / 12, [px, py] = at(t), [qx, qy] = at(Math.min(1, t + 0.01));
+    const len = Math.hypot(qx - px, qy - py) || 1, nx = -(qy - py) / len, ny = (qx - px) / len;
+    const w = (3.4 - 1.6 * t) * s * (1 + 0.12 * Math.sin(t * 40));
+    return `${(px + nx * w * sign).toFixed(1)},${(py + ny * w * sign).toFixed(1)}`;
+  });
+  const trunk = `<polygon points="${[...trunkSide(1), ...trunkSide(-1)].join(' ')}"/>`;
+  const angles = [-176, -150, -122, -96, -66, -38, -10, 14, 200, -205];
+  const fronds = angles.map((deg) => {
+    const a = (deg + (random() - 0.5) * 14) * Math.PI / 180, length = h * (0.52 + random() * 0.16);
+    const horizontal = Math.abs(Math.cos(a)), droop = length * (0.25 + 0.55 * horizontal);
+    const spine = (u) => [top[0] + Math.cos(a) * length * u, top[1] + Math.sin(a) * length * u + droop * u * u];
+    const steps = 14, upper = [], lower = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps, [px, py] = spine(u), [qx, qy] = spine(Math.min(1, u + 0.01));
+      const len = Math.hypot(qx - px, qy - py) || 1, nx = -(qy - py) / len, ny = (qx - px) / len;
+      const leaf = length * 0.17 * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (i % 2 ? 1 : 0.3) * s / s;
+      upper.push(`${(px + nx * leaf).toFixed(1)},${(py + ny * leaf).toFixed(1)}`);
+      lower.unshift(`${(px - nx * leaf * 0.9).toFixed(1)},${(py - ny * leaf * 0.9 + leaf * 0.5).toFixed(1)}`);
+    }
+    return `<polygon points="${[...upper, ...lower].join(' ')}"/>`;
+  }).join('');
+  const nuts = `<circle cx="${top[0].toFixed(1)}" cy="${(top[1] + 3 * s).toFixed(1)}" r="${(3.2 * s).toFixed(1)}"/>`;
+  return `<g fill="${fill}" opacity="${opacity}">${trunk}${fronds}${nuts}</g>`;
+}
+const grove = (trees) => trees.map((tree) => palm(tree)).join('');
+const sunGlow = (id, cx, cy, rx, ry, strength = 0.55) => `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${rx}" gradientTransform="translate(${cx} ${cy}) scale(1 ${(ry / rx).toFixed(3)}) translate(${-cx} ${-cy})"><stop offset="0" stop-color="${GTA.orange}" stop-opacity="${strength}"/><stop offset=".35" stop-color="${GTA.pink}" stop-opacity="${(strength * 0.6).toFixed(2)}"/><stop offset=".7" stop-color="#7A2FB8" stop-opacity="${(strength * 0.25).toFixed(2)}"/><stop offset="1" stop-color="#7A2FB8" stop-opacity="0"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
 
 const ENTER = '@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.in{animation:in .45s cubic-bezier(.2,.8,.2,1) both}.gr{transform-box:view-box}';
 const STILL = '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
@@ -160,7 +195,7 @@ async function dither(x, y, w, h, shade, opacity = 0.9) {
   return `<image href="data:image/png;base64,${png.toString('base64')}" x="${left * CELL}" y="${top * CELL}" width="${columns * CELL}" height="${rows * CELL}" opacity="${opacity}" style="image-rendering:pixelated"/>`;
 }
 
-const HAZE = ramp([[-15, '#4A3CB0', 0], [-10, '#5A4CB8', 0.2], [-6, '#9A93D8', 0.45], [-3, '#C4BEE2', 0.75], [0, '#F6E9E6', 1], [3, '#F0C2A4', 0.75], [6, '#D8905E', 0.45], [10, '#B4562E', 0.2], [16, '#8A2A10', 0]]);
+const HAZE = ramp([[-15, '#4B1C8F', 0], [-10, '#7A2FB8', 0.2], [-6, '#C64FC2', 0.45], [-3, '#FF5FAE', 0.75], [0, '#FFE2B8', 1], [3, '#FFB14D', 0.75], [6, '#FF7F4F', 0.45], [10, '#E24A86', 0.2], [16, '#8A1F66', 0]]);
 const SUN_CYCLE = 86, SUN_CROSSING = 0.96;
 
 async function horizon({ W, H, crest, sag, from, span, startAt = 0.143 }) {
@@ -172,8 +207,8 @@ async function horizon({ W, H, crest, sag, from, span, startAt = 0.143 }) {
   const travel = `keyTimes="0;${SUN_CROSSING};1" dur="${SUN_CYCLE}s" begin="${begin}" repeatCount="indefinite"`;
   const dim = [[0, 0.5], [0.2, 0.4], [0.3, 0.26], [0.4, 0.1], [0.5, 0], [0.6, 0.1], [0.7, 0.26], [0.8, 0.4], [1, 0.5]];
   const dots = await dither(from, 0, span, H, (x, y) => HAZE(R - Math.hypot(x - cx, y - cy)));
-  return `<defs><linearGradient id="${follow}" gradientUnits="userSpaceOnUse" x1="${-1.5 * W}" x2="${1.5 * W}">${dim.map(([at, alpha]) => `<stop offset="${at}" stop-color="#000" stop-opacity="${alpha}"/>`).join('')}</linearGradient>
-<linearGradient id="${reveal}" gradientUnits="userSpaceOnUse" x1="${-1.5 * W}" x2="${1.5 * W}"><stop offset="0" stop-color="#000" stop-opacity=".86"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".86"/></linearGradient></defs>
+  return `<defs><linearGradient id="${follow}" gradientUnits="userSpaceOnUse" x1="${-1.5 * W}" x2="${1.5 * W}">${dim.map(([at, alpha]) => `<stop offset="${at}" stop-color="${GTA.shade}" stop-opacity="${alpha}"/>`).join('')}</linearGradient>
+<linearGradient id="${reveal}" gradientUnits="userSpaceOnUse" x1="${-1.5 * W}" x2="${1.5 * W}"><stop offset="0" stop-color="${GTA.shade}" stop-opacity=".86"/><stop offset=".2" stop-color="${GTA.shade}" stop-opacity="0"/><stop offset=".8" stop-color="${GTA.shade}" stop-opacity="0"/><stop offset="1" stop-color="${GTA.shade}" stop-opacity=".86"/></linearGradient></defs>
 <g opacity="0"><animate attributeName="opacity" values="0;1" begin="0.15s" dur="1.15s" calcMode="spline" keySplines=".4 0 .6 1" fill="freeze"/>${dots}</g>
 <g><animateTransform attributeName="transform" type="translate" values="${xAt(0).toFixed(1)} 0;${xAt(1).toFixed(1)} 0;${xAt(1).toFixed(1)} 0" ${travel}/><rect x="${-3 * W}" y="0" width="${6 * W}" height="${H}" fill="url(#${follow})"/></g>
 <g transform="translate(${xAt(startFraction).toFixed(1)} 0)"><set attributeName="display" to="none" begin="3.4s"/><g transform="scale(0.02 1)"><animateTransform attributeName="transform" type="scale" values="0.02 1;1 1" begin="0.45s" dur="2.1s" calcMode="spline" keySplines=".2 .65 .35 1" fill="freeze"/><rect x="${-40 * W}" y="0" width="${80 * W}" height="${H}" fill="url(#${reveal})"/></g></g>`;
@@ -234,7 +269,7 @@ function statsArt({ logo, headline, caption, header, columns }, w, h, theme) {
     cx += Math.max(width(BOLD, value, 19, -0.4), width(SANS, label, 11.5)) + gap;
     return out;
   }).join('');
-  const art = () => `<clipPath id="sl"><rect x="${x}" y="${cy - size / 2}" width="${size}" height="${size}" rx="9"/></clipPath><image href="${logo}" x="${x}" y="${cy - size / 2}" width="${size}" height="${size}" clip-path="url(#sl)"/>${text(BOLD, headline, numX, cy + 5, 26, theme.title, { track: -0.6 })}${text(SANS, caption, numX, cy + 23, 12, theme.soft)}<path d="M${sepX + 0.5} ${cy - 30}V${cy + 30}" stroke="#3A3A3D"/>${header(startX, cy - 20)}${stats}`;
+  const art = () => `<clipPath id="sl"><rect x="${x}" y="${cy - size / 2}" width="${size}" height="${size}" rx="9"/></clipPath><image href="${logo}" x="${x}" y="${cy - size / 2}" width="${size}" height="${size}" clip-path="url(#sl)"/>${text(BOLD, headline, numX, cy + 5, 26, GTA.orange, { track: -0.6 })}${text(SANS, caption, numX, cy + 23, 12, theme.soft)}<path d="M${sepX + 0.5} ${cy - 30}V${cy + 30}" stroke="${theme.border}"/>${header(startX, cy - 20)}${stats}`;
   return { art };
 }
 
@@ -253,13 +288,19 @@ function card(name, { height, theme, title, css = '', body, grainy = false }) {
 </svg>`);
 }
 
+function lettering(label, x, y, size) {
+  const d = outline(BLACK, label, x, y, size, { anchor: 'middle', track: 0.3 });
+  return `<path d="${d}" transform="translate(0.6 1.8)" fill="${GTA.pink}" stroke="${GTA.pink}" stroke-width="3.4" stroke-linejoin="round"/><path d="${d}" fill="${THEME.title}" stroke="${GTA.outline}" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke fill"/>`;
+}
+
 function tab(name, label, lead = 26) {
   const middle = FULL / 2, rise = 31, flare = 12, corner = 10;
-  const half = (width(PIXEL, label, 15) + 44) / 2, height = lead + rise, top = lead + 0.5;
+  const size = 18, labelWidth = width(BLACK, label, size, 0.3);
+  const half = (labelWidth + 44) / 2, height = lead + rise, top = lead + 0.5;
   const left = middle - half, right = middle + half;
   const outline = `M${(left - flare).toFixed(1)} ${height}Q${left.toFixed(1)} ${height} ${left.toFixed(1)} ${height - flare}V${top + corner}Q${left.toFixed(1)} ${top} ${(left + corner).toFixed(1)} ${top}H${(right - corner).toFixed(1)}Q${right.toFixed(1)} ${top} ${right.toFixed(1)} ${top + corner}V${height - flare}Q${right.toFixed(1)} ${height} ${(right + flare).toFixed(1)} ${height}`;
   write(name, `<svg xmlns="http://www.w3.org/2000/svg" width="${FULL}" height="${height}" viewBox="0 0 ${FULL} ${height}" role="img" aria-label="${esc(label)}">
-<title>${esc(label)}</title><path d="${outline}Z" fill="${THEME.bg}"/><path d="${outline}" fill="none" stroke="${THEME.border}"/>${pixelText(label, middle, lead + 21, 15, THEME.title, { anchor: 'middle' })}
+<title>${esc(label)}</title><path d="${outline}Z" fill="${THEME.bg}"/><path d="${outline}" fill="none" stroke="${THEME.border}"/>${lettering(label, middle, lead + 22, size)}
 </svg>`);
 }
 
@@ -305,7 +346,14 @@ const [bfs, awesome, downloads] = await Promise.all([
 {
   const theme = THEME;
   const row = { W: 836, H: 192, crest: 101, sag: 20 };
-  const sky = async (offset) => `<g transform="translate(${-offset} 0)">${await horizon({ ...row, from: offset - 5, span: 423 })}</g>`;
+  const skyline = grove([
+    { x: 22, y: 136, h: 46, lean: -6, seed: 3 }, { x: 44, y: 136, h: 36, lean: 5, seed: 5, s: 0.8 },
+    { x: 196, y: 134, h: 30, lean: -3, seed: 11, s: 0.7 }, { x: 214, y: 134, h: 40, lean: 6, seed: 13, s: 0.85 },
+    { x: 384, y: 132, h: 44, lean: -7, seed: 17 }, { x: 402, y: 132, h: 32, lean: 4, seed: 19, s: 0.75 },
+    { x: 556, y: 133, h: 34, lean: 5, seed: 23, s: 0.8 }, { x: 640, y: 134, h: 42, lean: -5, seed: 29, s: 0.9 }, { x: 658, y: 134, h: 30, lean: 6, seed: 31, s: 0.7 },
+    { x: 792, y: 136, h: 38, lean: -4, seed: 37, s: 0.85 }, { x: 814, y: 136, h: 48, lean: 7, seed: 41 },
+  ]);
+  const sky = async (offset) => `<g transform="translate(${-offset} 0)">${sunGlow('sun', 418, 112, 520, 58, 0.5)}${await horizon({ ...row, from: offset - 5, span: 423 })}${skyline}</g>`;
   const platforms = ['web', 'apple', 'android', 'electron', 'googlechrome'].map((name) => tinted(`icons/platforms/${name}.svg`, theme.dim));
   const header = (x, y) => platforms.map((image, i) => `<image href="${image}" x="${x + i * 22}" y="${y - 12}" width="15" height="15"/>`).join('');
   const art = statsArt({ logo: asset('logos/listening.svg'), headline: '20k+', caption: 'audio hours a month', header, columns: [['11k+', 'monthly users'], ['600k+', 'lines of code']] }, ...IMG, theme);
@@ -344,13 +392,13 @@ const [bfs, awesome, downloads] = await Promise.all([
   }
   const top = rowTop(rows - 1);
   const arrowX = ctaX + ctaWidth - 13 - 10, arrowY = top + chipHeight / 2;
-  const button = `<rect x="${ctaX.toFixed(1)}" y="${top}" width="${ctaWidth.toFixed(1)}" height="${chipHeight}" rx="8" fill="${theme.title}"/>${text(BOLD, cta, ctaX + 14, top + 20.5, 13.5, '#0B0B0B')}<path d="M${arrowX.toFixed(1)} ${arrowY}h10m-4 -4l4 4l-4 4" fill="none" stroke="#0B0B0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const button = `<rect x="${ctaX.toFixed(1)}" y="${top}" width="${ctaWidth.toFixed(1)}" height="${chipHeight}" rx="8" fill="${GTA.pink}"/>${text(BOLD, cta, ctaX + 14, top + 20.5, 13.5, GTA.ink)}<path d="M${arrowX.toFixed(1)} ${arrowY}h10m-4 -4l4 4l-4 4" fill="none" stroke="${GTA.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   const title = `Tech stack. ${SKILLS.map(([label, skills]) => `${label}: ${skills.map(([name]) => name).join(', ')}`).join('. ')}. The full list is on elkamali.dev.`;
   card('skills.svg', { height, theme, title, body: `${rise(0, chips)}${rise(3, button)}` });
 }
 
 {
-  const theme = THEME, [w] = IMG, lime = '#C6E853', pad = 16;
+  const theme = THEME, [w] = IMG, lime = GTA.teal, pad = 16;
   const hero = (await raw(`${RAW}/${OWNER}/Better-Fullstack/readme-assets/hero-dark.svg`)).toString();
   const names = [...hero.matchAll(/<text class="w[^"]*"[^>]*fill="([^"]+)">([^<]+)\.<\/text>/g)].map(([, tone, name]) => ({ tone, name }));
   const marks = [...hero.matchAll(/<g class="t"[^>]*><rect[^>]*\/><svg[^>]*(viewBox="[^"]+")>(.*?)<\/svg><\/g>/g)].map(([, viewBox, body]) => ({ viewBox, body }));
@@ -366,7 +414,7 @@ const [bfs, awesome, downloads] = await Promise.all([
   const words = names.map(({ tone, name }, i) => `<text class="w${i ? '' : ' w0'}" style="animation-delay:${(i * step).toFixed(2)}s" x="${pad}" y="63" fill="${tone}">${esc(name)}.</text>`).join('');
   const tiles = marks.map(({ viewBox, body }, i) => {
     const x = pad + i * pitch;
-    return `<g class="t" style="animation-delay:${(i * step).toFixed(2)}s"><rect x="${(x + 0.5).toFixed(1)}" y="${boxY + 0.5}" width="${box - 1}" height="${box - 1}" fill="#141413" stroke="#2D2C29"/><svg x="${(x + (box - markSize) / 2).toFixed(1)}" y="${boxY + (box - markSize) / 2}" width="${markSize}" height="${markSize}" ${viewBox}>${body}</svg></g>`;
+    return `<g class="t" style="animation-delay:${(i * step).toFixed(2)}s"><rect x="${(x + 0.5).toFixed(1)}" y="${boxY + 0.5}" width="${box - 1}" height="${box - 1}" fill="${theme.chip}" stroke="${theme.border}"/><svg x="${(x + (box - markSize) / 2).toFixed(1)}" y="${boxY + (box - markSize) / 2}" width="${markSize}" height="${markSize}" ${viewBox}>${body}</svg></g>`;
   }).join('');
   const reach = box + 6;
   const cursor = `<g class="cur"><path transform="translate(${pad - 3} ${boxY - 3})" d="M1 7V1H7M${reach - 7} 1H${reach - 1}V7M${reach - 1} ${reach - 7}V${reach - 1}H${reach - 7}M7 ${reach - 1}H1V${reach - 7}" fill="none" stroke="${lime}" stroke-width="2"/></g>`;
@@ -430,7 +478,7 @@ const [bfs, awesome, downloads] = await Promise.all([
   }).join('');
 
   const glowDefs = [...glows].map(([color, name]) => `<radialGradient id="${name}"><stop offset="0" stop-color="${color}"/><stop offset=".12" stop-color="${color}"/><stop offset=".72" stop-color="${color}" stop-opacity="0"/></radialGradient>`).join('');
-  const body = `<defs>${glowDefs}</defs>${rise(0, `${text(REG, heading, PAD, 39, 15, theme.soft)}${text(SANS, totalDownloads, INNER - PAD, 39, 15, theme.title, { anchor: 'end' })}`)}${list}${wall}`;
+  const body = `<defs>${glowDefs}</defs>${rise(0, `${text(REG, heading, PAD, 39, 15, theme.soft)}${text(SANS, totalDownloads, INNER - PAD, 39, 15, GTA.orange, { anchor: 'end' })}`)}${list}${wall}`;
   const title = `${heading}. ${totalDownloads} combined. ${LIBRARIES.map((lib, i) => `${lib.name}, ${millions(downloads[i])} a week, used by ${lib.users.join(', ')}`).join('. ')}.`;
   libraries = { bottom: top + slots * rowHeight, title, css: [...keyframes.values()].join(''), body };
 }
@@ -463,7 +511,7 @@ const [bfs, awesome, downloads] = await Promise.all([
     const rule = i ? `<path d="M${(cursor + 14.5).toFixed(1)} ${statLine - 25}V${statLine + 2}" stroke="${theme.border}"/>` : '';
     const x = cursor + (i ? 29 : 0), valueWidth = width(BOLD, value, statSize, -1.3);
     cursor = x + valueWidth + 9 + width(SANS, label, labelSize, -0.2);
-    return `${rule}${text(BOLD, value, x, statLine, statSize, theme.title, { track: -1.3 })}${text(SANS, label, x + valueWidth + 9, statLine, labelSize, theme.title, { track: -0.2 })}`;
+    return `${rule}${text(BOLD, value, x, statLine, statSize, GTA.orange, { track: -1.3 })}${text(SANS, label, x + valueWidth + 9, statLine, labelSize, theme.title, { track: -0.2 })}`;
   }).join('');
   const shieldGlyph = 'M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Z';
   const shieldSize = 24;
@@ -480,7 +528,11 @@ const [bfs, awesome, downloads] = await Promise.all([
       return [red, green, blue, level * strength];
     })
     .reduce((best, tone) => (tone[3] > best[3] ? tone : best));
-  const band = await dither(1, seam + 69, INNER - 2, 68, ripple, 1);
+  const band = `<clipPath id="edge"><rect x="1" y="1" width="${INNER - 2}" height="${seam + 200}" rx="13"/></clipPath><g clip-path="url(#edge)">` + sunGlow('sun', INNER / 2, seam + 100, 520, 48, 0.4) + await dither(1, seam + 69, INNER - 2, 68, ripple, 1) + grove([
+    { x: 24, y: seam + 139, h: 60, lean: -8, seed: 43 }, { x: 46, y: seam + 139, h: 44, lean: 6, seed: 47, s: 0.85 },
+    { x: 410, y: seam + 139, h: 34, lean: -4, seed: 53, s: 0.7 }, { x: 428, y: seam + 139, h: 26, lean: 4, seed: 59, s: 0.6 },
+    { x: 788, y: seam + 139, h: 46, lean: -6, seed: 61, s: 0.85 }, { x: 812, y: seam + 139, h: 62, lean: 9, seed: 67 },
+  ]) + '</g>';
 
   const gridTop = seam + 141, rowHeight = 38, rowGap = 6, laneGap = 8, lane = (room - laneGap * 2) / 3;
   const spot = (i) => [PAD + (i % 3) * (lane + laneGap), gridTop + Math.floor(i / 3) * (rowHeight + rowGap)];
@@ -493,16 +545,16 @@ const [bfs, awesome, downloads] = await Promise.all([
   const fitted = (name, space, size) => Math.min(size, size * space / width(BOLD, name, size, -0.15));
   const cells = shown.map((repo, i) => {
     const [x, y] = spot(i), edge = x + lane - 8;
-    return `<rect x="${x.toFixed(1)}" y="${y}" width="${lane.toFixed(1)}" height="${rowHeight}" rx="9" fill="${theme.chip}"/>${mark(`repo${i}`, repo.image, x + 9, y + 9)}${text(BOLD, repo.name, x + 38, y + 24, fitted(repo.name, lane - 135, 13.5), theme.title, { track: -0.15 })}${starred(edge - 42, y + 23.5, repo.stars)}<g transform="translate(${(edge - 32).toFixed(1)} ${y + 13}) scale(.75)"><path d="${mergeGlyph}" fill="#8B5CF6"/></g>${text(SANS, String(repo.prs), edge - 16, y + 23.5, 12.5, theme.title)}`;
+    return `<rect x="${x.toFixed(1)}" y="${y}" width="${lane.toFixed(1)}" height="${rowHeight}" rx="9" fill="${theme.chip}"/>${mark(`repo${i}`, repo.image, x + 9, y + 9)}${text(BOLD, repo.name, x + 38, y + 24, fitted(repo.name, lane - 135, 13.5), theme.title, { track: -0.15 })}${starred(edge - 42, y + 23.5, repo.stars)}<g transform="translate(${(edge - 32).toFixed(1)} ${y + 13}) scale(.75)"><path d="${mergeGlyph}" fill="${GTA.hot}"/></g>${text(SANS, String(repo.prs), edge - 16, y + 23.5, 12.5, theme.title)}`;
   }).join('');
 
   const [moreX, moreY] = spot(shown.length);
   const stack = teased.map((repo, at) => {
     const x = moreX + 10 + at * 15, y = moreY + 9;
-    return `<rect x="${(x - 1.5).toFixed(1)}" y="${y - 1.5}" width="23" height="23" rx="6.5" fill="${theme.title}"/>${mark(`more${at}`, repo.image, x, y)}`;
+    return `<rect x="${(x - 1.5).toFixed(1)}" y="${y - 1.5}" width="23" height="23" rx="6.5" fill="${GTA.pink}"/>${mark(`more${at}`, repo.image, x, y)}`;
   }).join('');
   const arrowX = moreX + lane - 26, arrowY = moreY + rowHeight / 2;
-  const more = `<rect x="${moreX.toFixed(1)}" y="${moreY}" width="${lane.toFixed(1)}" height="${rowHeight}" rx="9" fill="${theme.title}"/>${stack}${text(BOLD, `View all ${contributions.length}`, moreX + 10 + Math.max(0, teased.length - 1) * 15 + 32, moreY + 24, 13.5, '#0B0B0B', { track: -0.1 })}<path d="M${arrowX.toFixed(1)} ${arrowY}h10m-4 -4l4 4l-4 4" fill="none" stroke="#0B0B0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const more = `<rect x="${moreX.toFixed(1)}" y="${moreY}" width="${lane.toFixed(1)}" height="${rowHeight}" rx="9" fill="${GTA.pink}"/>${stack}${text(BOLD, `View all ${contributions.length}`, moreX + 10 + Math.max(0, teased.length - 1) * 15 + 32, moreY + 24, 13.5, GTA.ink, { track: -0.1 })}<path d="M${arrowX.toFixed(1)} ${arrowY}h10m-4 -4l4 4l-4 4" fill="none" stroke="${GTA.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   const rows = Math.ceil((shown.length + 1) / 3);
   const height = gridTop + rows * rowHeight + (rows - 1) * rowGap + PAD;
@@ -519,7 +571,11 @@ const [bfs, awesome, downloads] = await Promise.all([
     { file: 'linkedin', label: 'LinkedIn', handle: 'Ibrahim Elkamali', glyph: `<path fill="${theme.title}" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>` },
   ];
   const sag = 20, half = INNER / 2, radius = (half * half + sag * sag) / (2 * sag), dip = 30;
-  const band = await dither(1, 2, INNER - 2, 52, (x, y) => HAZE((Math.hypot(x - half, y - dip + radius) - radius) / 1.2), 1);
+  const band = sunGlow('sun', half, 26, 520, 44, 0.45) + await dither(1, 2, INNER - 2, 52, (x, y) => HAZE((Math.hypot(x - half, y - dip + radius) - radius) / 1.2), 1) + grove([
+    { x: 20, y: 58, h: 50, lean: -6, seed: 71 }, { x: 42, y: 58, h: 36, lean: 6, seed: 73, s: 0.8 },
+    { x: 300, y: 58, h: 28, lean: 4, seed: 79, s: 0.65 }, { x: 530, y: 58, h: 32, lean: -4, seed: 83, s: 0.7 },
+    { x: 796, y: 58, h: 38, lean: -5, seed: 89, s: 0.8 }, { x: 818, y: 58, h: 54, lean: 8, seed: 97 },
+  ]);
   const cells = LINKS.map(({ label, handle, glyph }, i) => {
     const x = i * cellWidth;
     const rule = i ? `<path d="M${(x + 0.5).toFixed(1)} 62V110" stroke="${theme.border}"/>` : '';
