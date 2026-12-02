@@ -329,19 +329,33 @@ const MERGED_PRS_QUERY = `query($login: String!, $cursor: String) {
   user(login: $login) {
     pullRequests(first: 100, states: MERGED, after: $cursor) {
       pageInfo { hasNextPage endCursor }
-      nodes { title number mergedAt repository { nameWithOwner } }
+      nodes { title number mergedAt repository { nameWithOwner isPrivate owner { login } } }
     }
   }
 }`;
 
 const CLOSED_PRS_QUERY = `query($login: String!, $cursor: String) {
   user(login: $login) {
-    pullRequests(first: 100, states: CLOSED, after: $cursor) {
+    pullRequests(first: 50, states: CLOSED, after: $cursor) {
       pageInfo { hasNextPage endCursor }
       nodes {
         number
         repository { nameWithOwner isPrivate owner { login } }
-        timelineItems(itemTypes: CLOSED_EVENT, last: 1) { nodes { ... on ClosedEvent { actor { login } } } }
+        closed: timelineItems(itemTypes: CLOSED_EVENT, last: 1) { nodes { ... on ClosedEvent { actor { login } } } }
+        references: timelineItems(itemTypes: CROSS_REFERENCED_EVENT, first: 10) {
+          nodes {
+            ... on CrossReferencedEvent {
+              source {
+                ... on PullRequest {
+                  merged
+                  author { login }
+                  repository { nameWithOwner }
+                  commits(first: 50) { nodes { commit { authors(first: 3) { nodes { user { login } } } } } }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
@@ -355,20 +369,30 @@ async function declinedPulls(contributions) {
     ])
   );
   const declined = [];
+  const relanded = [];
   let cursor = null;
   do {
     const { pullRequests } = (await graphql(CLOSED_PRS_QUERY, { login: OWNER, cursor })).user;
-    for (const { number, repository, timelineItems } of pullRequests.nodes) {
+    for (const { number, repository, closed, references } of pullRequests.nodes) {
       const key = repository.nameWithOwner.toLowerCase();
-      const closer = timelineItems.nodes[0]?.actor?.login;
+      const closer = closed.nodes[0]?.actor?.login;
       if (repository.isPrivate || repository.owner.login === OWNER || closer === OWNER) continue;
       if (excused.get(key)?.has(number) || NOT_DECLINED[key]?.[number]) continue;
-      declined.push(`https://github.com/${repository.nameWithOwner}/pull/${number}`);
+      const url = `https://github.com/${repository.nameWithOwner}/pull/${number}`;
+      const landedThrough = references.nodes
+        .map(({ source }) => source)
+        .filter((pull) => pull?.merged && pull.repository.nameWithOwner.toLowerCase() === key);
+      if (landedThrough.some((pull) => !isOwnPull(pull) && carriesOwnerCommits(pull))) relanded.push({ key, url });
+      else if (!landedThrough.some(isOwnPull)) declined.push(url);
     }
     cursor = pullRequests.pageInfo.hasNextPage ? pullRequests.pageInfo.endCursor : null;
   } while (cursor);
-  return declined;
+  return { declined, relanded };
 }
+
+const isOwnPull = (pull) => pull.author?.login === OWNER;
+const carriesOwnerCommits = (pull) =>
+  pull.commits.nodes.some(({ commit }) => commit.authors.nodes.some(({ user }) => user?.login === OWNER));
 
 const RECENT_PULLS = 3;
 const newestFirst = (pulls) => pulls.sort((a, b) => b.mergedAt.localeCompare(a.mergedAt)).slice(0, RECENT_PULLS);
@@ -380,7 +404,8 @@ async function mergedPullsByRepo() {
     const { pullRequests } = (await graphql(MERGED_PRS_QUERY, { login: OWNER, cursor })).user;
     for (const { repository, title, number, mergedAt } of pullRequests.nodes) {
       const key = repository.nameWithOwner.toLowerCase();
-      pulls.set(key, [...(pulls.get(key) ?? []), { title, number, mergedAt }]);
+      const external = !repository.isPrivate && repository.owner.login !== OWNER;
+      pulls.set(key, [...(pulls.get(key) ?? []), { title, number, mergedAt, external }]);
     }
     cursor = pullRequests.pageInfo.hasNextPage ? pullRequests.pageInfo.endCursor : null;
   } while (cursor);
@@ -425,7 +450,7 @@ async function fetchContribution({ owner, repo, logo, countCommits = false, take
     fullName: data.full_name,
     stars: data.stargazers_count,
     prs: landed.length + takenOver.length,
-    pulls: newestFirst([...landed]),
+    pulls: newestFirst(landed.map(({ title, number, mergedAt }) => ({ title, number, mergedAt }))),
     image,
     landedNumbers: landed.flatMap(({ number }) => (number ? [number] : [])),
   };
@@ -453,13 +478,23 @@ console.log(`Generated ${results.length} pin cards`);
 
 const mergedPulls = await mergedPullsByRepo();
 const contributions = await Promise.all(CONTRIBUTIONS.map((contribution) => fetchContribution(contribution, mergedPulls)));
-const declined = await declinedPulls(contributions);
-const landed = contributions.reduce((sum, { prs }) => sum + prs, 0);
+const { declined, relanded } = await declinedPulls(contributions);
+const listed = new Map(contributions.map((contribution) => [contribution.fullName.toLowerCase(), contribution]));
+const configured = new Set(CONTRIBUTIONS.map(({ owner, repo }) => `${owner}/${repo}`.toLowerCase()));
+for (const { key } of relanded) {
+  const contribution = listed.get(key);
+  if (contribution) contribution.prs += 1;
+}
+const unlistedMerged = [...mergedPulls]
+  .filter(([key]) => !configured.has(key) && !listed.has(key))
+  .reduce((sum, [, pulls]) => sum + pulls.filter(({ external }) => external).length, 0);
+const unlistedRelanded = relanded.filter(({ key }) => !listed.has(key)).length;
+const landed = contributions.reduce((sum, { prs }) => sum + prs, 0) + unlistedMerged + unlistedRelanded;
 for (const contribution of contributions) delete contribution.landedNumbers;
 contributions.sort((a, b) => b.prs - a.prs || b.stars - a.stars);
 const contribDir = fileURLToPath(new URL("./contrib/", import.meta.url));
 rmSync(contribDir, { recursive: true, force: true });
 mkdirSync(contribDir, { recursive: true });
 writeFileSync(`${contribDir}contributions.json`, `${JSON.stringify(contributions, null, 2)}\n`);
-writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ landed, declined: declined.length, rate: Math.round((landed / (landed + declined.length)) * 100), declinedPulls: declined }, null, 2)}\n`);
+writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ landed, declined: declined.length, rate: Math.round((landed / (landed + declined.length)) * 100), declinedPulls: declined, relandedPulls: relanded.map(({ url }) => url) }, null, 2)}\n`);
 console.log(`Generated data for ${contributions.length} repos`);

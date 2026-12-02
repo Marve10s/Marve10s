@@ -12,6 +12,8 @@ Istanbul, Turkey · from Ukraine 🇺🇦 · 3+ years professional experience
 <a href="https://t.me/TheCr1nge"><img src="./assets/buttons/telegram.svg" alt="Telegram" /></a>
 <a href="https://x.com/IbrahimElkamali"><img src="./assets/buttons/x.svg" alt="X" /></a>
 <a href="https://www.linkedin.com/in/ibrahim-elkamali-94a466292"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" /></a>
+<img src="./assets/buttons/divider.svg" alt="" />
+<img src="https://marve10s-profile-views.vercel.app/api/views" alt="Profile views" />
 </p>
 
 <p align="center">
