@@ -1,7 +1,7 @@
 [
   {
     "fullName": "Effect-TS/effect",
-    "stars": 17802,
+    "stars": 17812,
     "prs": 114,
     "pulls": [
       {
@@ -24,7 +24,7 @@
   },
   {
     "fullName": "pingdotgg/t3code",
-    "stars": 86418,
+    "stars": 86982,
     "prs": 43,
     "pulls": [
       {
@@ -47,7 +47,7 @@
   },
   {
     "fullName": "Emanuele-web04/synara",
-    "stars": 2384,
+    "stars": 2400,
     "prs": 36,
     "pulls": [
       {
@@ -70,30 +70,30 @@
   },
   {
     "fullName": "solidjs/solid",
-    "stars": 37053,
-    "prs": 28,
+    "stars": 37067,
+    "prs": 32,
     "pulls": [
       {
-        "title": "fix(web): settle a frame landing when the server sends :error and :complete in one batch",
-        "number": 5189,
-        "mergedAt": "2026-11-24T20:49:38Z"
+        "title": "fix(solid): honor lazy on a derived signal during SSR",
+        "number": 5279,
+        "mergedAt": "2026-12-02T08:37:52Z"
       },
       {
-        "title": "fix(web): type Portal's mount as Element | ShadowRoot",
-        "number": 5187,
-        "mergedAt": "2026-11-24T20:49:33Z"
+        "title": "fix(solid): distinguish omitted props in SSR function spreads",
+        "number": 5265,
+        "mergedAt": "2026-12-02T05:39:46Z"
       },
       {
-        "title": "fix(babel-plugin, compiler): keep <Show> a component when conditional memos are off",
-        "number": 5171,
-        "mergedAt": "2026-11-24T10:52:25Z"
+        "title": "fix(html): preserve nested children when copying props",
+        "number": 5267,
+        "mergedAt": "2026-12-02T05:36:37Z"
       }
     ],
     "image": "data:image/png;base64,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"
   },
   {
     "fullName": "mui/material-ui",
-    "stars": 99439,
+    "stars": 99435,
     "prs": 16,
     "pulls": [
       {
@@ -116,7 +116,7 @@
   },
   {
     "fullName": "sharkdp/bat",
-    "stars": 61675,
+    "stars": 61688,
     "prs": 4,
     "pulls": [
       {
@@ -139,7 +139,7 @@
   },
   {
     "fullName": "react/react-native",
-    "stars": 127034,
+    "stars": 127036,
     "prs": 3,
     "pulls": [
       {
@@ -161,7 +161,7 @@
   },
   {
     "fullName": "alchemy-run/alchemy",
-    "stars": 2149,
+    "stars": 2178,
     "prs": 3,
     "pulls": [
       {
@@ -184,7 +184,7 @@
   },
   {
     "fullName": "withastro/astro",
-    "stars": 64398,
+    "stars": 64416,
     "prs": 2,
     "pulls": [
       {
@@ -202,7 +202,7 @@
   },
   {
     "fullName": "ianstormtaylor/slate",
-    "stars": 31752,
+    "stars": 31754,
     "prs": 2,
     "pulls": [
       {
@@ -256,7 +256,7 @@
   },
   {
     "fullName": "react-hook-form/react-hook-form",
-    "stars": 44927,
+    "stars": 44928,
     "prs": 1,
     "pulls": [
       {
@@ -269,7 +269,7 @@
   },
   {
     "fullName": "trpc/trpc",
-    "stars": 40955,
+    "stars": 40971,
     "prs": 1,
     "pulls": [
       {
@@ -282,7 +282,7 @@
   },
   {
     "fullName": "floating-ui/floating-ui",
-    "stars": 32895,
+    "stars": 32903,
     "prs": 1,
     "pulls": [
       {
@@ -295,7 +295,7 @@
   },
   {
     "fullName": "cheeriojs/cheerio",
-    "stars": 30560,
+    "stars": 30563,
     "prs": 1,
     "pulls": [
       {
@@ -321,21 +321,21 @@
   },
   {
     "fullName": "oxc-project/oxc",
-    "stars": 23709,
+    "stars": 23719,
     "prs": 1,
     "pulls": [],
     "image": "data:image/jpeg;base64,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"
   },
   {
     "fullName": "e2e-inc/e2e",
-    "stars": 14558,
+    "stars": 14599,
     "prs": 1,
     "pulls": [],
     "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAACvUlEQVR4nOyZTUgUYRjH/7Ot+blUZhBiBhWRYocMBJVgO1QH6WIdQg/bNdhj1KWCiAjq0i0i+jgUQRB93LKCjNA+ILNMjb5HyWCXDWNZc7PdcOQ/NJs5xuzUO7PP/5nD89O9/Hj3eefl3WB1JItCSoCNCIuwCIuwCIuwCIuwCIuwCIuwCIuwCIuwb4SDbNxK9i9vkDSNnUeFj+9Gx2aCXW70Inqa4FFhTUNAmeWVGXZhhu/2I/6VYJehEXauRXPpXjrcgDXVBKMeDGJ4lGBNXQ1a6wlG6TF09RE8scLtLdjRQjBq/4U/CjetxeGO3O9FV5/McD5mOPDPXr/ZbH4+rOgMLy5H6UKCUeMppCYJ1pQVY1EZwajJ70gkCYrP8JFObN1AcJabj3H0CkFZ4coQaqoIzrKkgp36M6xs8r/CT98iuIDgLP3v2aksfPY29BhCpbnv1fEUwWcrDODQLqxaTjBqy0FVhAtuhl0Rdu3UoOrBo7YKRdZZGYkjPUXw3wzrcXZAtA3bGgl2uT+AE9cIHhL+tWqXoXE1wS56jJ23ZljluL7C7z7j0SuCXd6MsfPWptWwEiVFBKNe6phIE/y3wqf2zHLwGHT/vkpmeJYZlk0rH5vWgYsoL849ePj2pBVtQ/M6grPcG8CZWwRlV7huBcLrCc4y9oWdzLBCM6zH8PwDwVlG416Y4ZlnaSh330okkfxGsKaiBJXW+7qJNGLz/kXqP6+weemxs9Wk6WffeVzqJljT3oxjEYJRd54hcpLgiRnWNPu/zPGvOT6sqHABbVozz+Vu9A6bNP08ec3ut/QMYe85glGfEuy8smmZ2d6EjfO+AHjxEVd7CN5aYTOb6tEZJtjl+kPXhWWG8zTDZmUymPpBsEsmww6enWHVUnBfaREWYREWYREWYREWYREWYREWYREWYREWYf8J/xwAB5WbUZdw5rQAAAAASUVORK5CYII="
   },
   {
     "fullName": "rolldown/rolldown",
-    "stars": 14119,
+    "stars": 14128,
     "prs": 1,
     "pulls": [
       {
@@ -348,7 +348,7 @@
   },
   {
     "fullName": "TanStack/virtual",
-    "stars": 7217,
+    "stars": 7218,
     "prs": 1,
     "pulls": [
       {
@@ -361,7 +361,7 @@
   },
   {
     "fullName": "voidzero-dev/vite-plus",
-    "stars": 6724,
+    "stars": 6728,
     "prs": 1,
     "pulls": [
       {
@@ -387,7 +387,7 @@
   },
   {
     "fullName": "react-hook-form/resolvers",
-    "stars": 2266,
+    "stars": 2267,
     "prs": 1,
     "pulls": [
       {
@@ -400,7 +400,7 @@
   },
   {
     "fullName": "alchemy-run/distilled",
-    "stars": 557,
+    "stars": 558,
     "prs": 1,
     "pulls": [
       {
