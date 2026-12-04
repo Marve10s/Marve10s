@@ -632,10 +632,15 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
     { x: 646, y: 340, w: 182, h: 152, stat: `${weekly}M`, label: ['weekly downloads', 'of libraries I fix'], tone: 'teal' },
   ];
   const height = 500;
-  let css = '@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}.kb{transform-box:fill-box;transform-origin:center;animation:kb 18s ease-in-out infinite alternate}';
+  const ORDER = [4, 1, 3, 0, 2, 5, 7, 9, 6, 8];
+  const css = '@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}.kb{transform-box:fill-box;transform-origin:center;animation:kb 18s ease-in-out infinite alternate}'
+    + '@keyframes pop{0%{opacity:0;transform:scale(.8) rotate(-2deg)}55%{opacity:1}100%{opacity:1;transform:none}}.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,.9,.3,1.25) both}'
+    + '@keyframes slam{0%{opacity:0;transform:scale(1.8)}55%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:none}}.slam{transform-box:fill-box;transform-origin:center;animation:slam .5s cubic-bezier(.3,.7,.3,1) both}'
+    + '@keyframes flash{from{opacity:.8}to{opacity:0}}.flash{animation:flash .7s ease-out both}';
   const body = [];
   for (const [i, p] of panels.entries()) {
     const clip = `<clipPath id="p${i}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="5"/></clipPath>`;
+    const delay = 0.2 + ORDER.indexOf(i) * 0.11, after = (extra) => `style="animation-delay:${(delay + extra).toFixed(2)}s"`;
     let inner;
     if (p.file) {
       inner = `<image class="kb" style="animation-delay:${(-i * 3.7).toFixed(1)}s" href="${await photo(p.file, p.w, p.h, p.focus, p.zoom)}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMid slice"/>`;
@@ -648,7 +653,7 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
       }, 1);
       const size = Math.min(p.h * 0.46, (p.w - 34) / (width(BLACK, p.stat, 1) * 1.02));
       const lines = p.label.map((line, n) => text(BOLD, line.toUpperCase(), p.x + 16, p.y + p.h - 34 + n * 16, 12, tone.label, { track: 1.1 })).join('');
-      inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${tone.base}"/>${dots}${poster(p.stat, p.x + 14, p.y + p.h * 0.56, size, { shadow: tone.shadow })}${lines}`;
+      inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${tone.base}"/>${dots}<g class="slam" ${after(0.3)}>${poster(p.stat, p.x + 14, p.y + p.h * 0.56, size, { shadow: tone.shadow })}</g>${lines}`;
     } else {
       const role = 'FULL STACK TYPESCRIPT DEVELOPER', roleSize = 13.5, roleTrack = 1.2;
       const clear = p.x + 24 + width(BOLD, role, roleSize, roleTrack) + 14;
@@ -667,11 +672,12 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
         { x: p.x + 452, y: p.y + p.h, h: 110, lean: 9, seed: 107 },
       ]);
       inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${GTA.ink}"/>${sunGlow('namesun', half, horizonY, 300, 70, 0.6)}${glow}${palms}`
-        + `${poster('IBRAHIM', p.x + 22, p.y + 66, 50, { shadow: GTA.pink, track: 0.5 })}${poster('ELKAMALI', p.x + 22, p.y + 118, 50, { shadow: GTA.pink, track: 0.5 })}`
+        + `<g class="slam" ${after(0.3)}>${poster('IBRAHIM', p.x + 22, p.y + 66, 50, { shadow: GTA.pink, track: 0.5 })}</g><g class="slam" ${after(0.45)}>${poster('ELKAMALI', p.x + 22, p.y + 118, 50, { shadow: GTA.pink, track: 0.5 })}</g>`
         + text(BOLD, role, p.x + 24, p.y + 150, roleSize, GTA.orange, { track: roleTrack });
     }
     const edge = `<rect x="${p.x + 0.75}" y="${p.y + 0.75}" width="${p.w - 1.5}" height="${p.h - 1.5}" rx="4.5" fill="none" stroke="${THEME.title}" stroke-opacity=".9" stroke-width="1.5"/>`;
-    body.push(rise(i, `${clip}<g clip-path="url(#p${i})">${inner}</g>${edge}`));
+    const flash = p.file ? `<rect class="flash" ${after(0.15)} x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${THEME.title}" opacity="0"/>` : '';
+    body.push(`<g class="pop" ${after(0)}>${clip}<g clip-path="url(#p${i})">${inner}${flash}</g>${edge}</g>`);
   }
   const title = `Ibrahim Elkamali, Full Stack TypeScript Developer, on a cover-style grid of Vice City scenes. ${merged} pull requests merged, ${mergeRate.rate}% merge rate, ${contributions.length} repositories contributed to, ${weekly}M weekly npm downloads across the libraries I contribute to.`;
   card('cover.svg', { height, theme: { ...theme, bg: GTA.shade }, title, css, body: body.join('') });
