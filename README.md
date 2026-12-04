@@ -17,7 +17,6 @@ Istanbul, Turkey · from Ukraine 🇺🇦 · 3+ years professional experience
 </p>
 
 <p align="center">
-<img align="top" src="./assets/profile/cover.svg" width="100%" alt="Ibrahim Elkamali on a cover-style grid of Vice City scenes from GTA VI, with stat panels: pull requests merged, merge rate, repositories contributed to and weekly npm downloads of the libraries I contribute to." />
 <img align="top" src="./assets/profile/tab-experience.svg" width="100%" alt="Experience" />
 <a href="https://listening.com"><img align="top" src="./assets/profile/tile-listening.svg" width="423" alt="Listening.com: Senior Full Stack Engineer, Dec 2024 to now. Runs the platform for 11k+ monthly users, from Kubernetes and GPU workers to the web, mobile, desktop and extension apps." /></a><a href="https://www.upwork.com/freelancers/~010112495fc6870d30"><img align="top" src="./assets/profile/tile-upwork.svg" width="423" alt="Upwork: Full Stack TypeScript Developer, Jun 2024 to now. Built client apps and worked on GiftSong.ai, an AI song gift app with 148k users and 650k+ songs (38k+ hours of audio)." /></a>
 <img align="top" src="./assets/profile/tab-stack.svg" width="100%" alt="Tech stack" />

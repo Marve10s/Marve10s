@@ -15,10 +15,10 @@ const badge = (count: number) => {
   const width = Math.ceil(labelX + LABEL_WIDTH + 16);
   const label = `${number} profile views`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="36" viewBox="0 0 ${width} 36" role="img" aria-label="${label}"><title>${label}</title>
-<rect x="0.5" y="0.5" width="${width - 1}" height="35" rx="8" fill="#1B0B2E" stroke="#3F2763"/>
-<g transform="translate(16,10) scale(0.667)"><g fill="none" stroke="#FFF1DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${EYE}</g></g>
-<text x="40" y="23" font-family="${FONT}" font-size="14" font-weight="700" fill="#FF5FAE" textLength="${numberWidth.toFixed(1)}" lengthAdjust="spacing">${number}</text>
-<text x="${labelX.toFixed(1)}" y="23" font-family="${FONT}" font-size="14" font-weight="500" fill="#FFF1DC" textLength="${LABEL_WIDTH}" lengthAdjust="spacing">views</text>
+<rect x="0.5" y="0.5" width="${width - 1}" height="35" rx="8" fill="#000000" stroke="#2A2A2D"/>
+<g transform="translate(16,10) scale(0.667)"><g fill="none" stroke="#F4F2EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${EYE}</g></g>
+<text x="40" y="23" font-family="${FONT}" font-size="14" font-weight="700" fill="#F4F2EC" textLength="${numberWidth.toFixed(1)}" lengthAdjust="spacing">${number}</text>
+<text x="${labelX.toFixed(1)}" y="23" font-family="${FONT}" font-size="14" font-weight="500" fill="#F4F2EC" textLength="${LABEL_WIDTH}" lengthAdjust="spacing">views</text>
 </svg>`;
 };
 
