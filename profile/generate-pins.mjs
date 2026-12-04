@@ -29,6 +29,7 @@ const CONTRIBUTIONS = [
   { owner: "immerjs", repo: "immer" },
   { owner: "floating-ui", repo: "floating-ui" },
   { owner: "margelo", repo: "nitro-ui" },
+  { owner: "sveltejs", repo: "svelte" },
   { owner: "alchemy-run", repo: "distilled" },
   { owner: "mui", repo: "material-ui" },
   { owner: "withastro", repo: "astro" },
