@@ -633,8 +633,7 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
   ];
   const height = 500;
   const ORDER = [4, 1, 3, 0, 2, 5, 7, 9, 6, 8];
-  const css = '@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}.kb{transform-box:fill-box;transform-origin:center;animation:kb 18s ease-in-out infinite alternate}'
-    + '@keyframes pop{0%{opacity:0;transform:scale(.8) rotate(-2deg)}55%{opacity:1}100%{opacity:1;transform:none}}.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,.9,.3,1.25) both}'
+  const css = '@keyframes pop{0%{opacity:0;transform:scale(.8) rotate(-2deg)}55%{opacity:1}100%{opacity:1;transform:none}}.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,.9,.3,1.25) both}'
     + '@keyframes slam{0%{opacity:0;transform:scale(1.8)}55%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:none}}.slam{transform-box:fill-box;transform-origin:center;animation:slam .5s cubic-bezier(.3,.7,.3,1) both}'
     + '@keyframes flash{from{opacity:.8}to{opacity:0}}.flash{animation:flash .7s ease-out both}';
   const body = [];
@@ -643,7 +642,7 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
     const delay = 0.2 + ORDER.indexOf(i) * 0.11, after = (extra) => `style="animation-delay:${(delay + extra).toFixed(2)}s"`;
     let inner;
     if (p.file) {
-      inner = `<image class="kb" style="animation-delay:${(-i * 3.7).toFixed(1)}s" href="${await photo(p.file, p.w, p.h, p.focus, p.zoom)}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMid slice"/>`;
+      inner = `<image href="${await photo(p.file, p.w, p.h, p.focus, p.zoom)}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMid slice"/>`;
     } else if (p.stat) {
       const tone = TONES[p.tone];
       const dots = await dither(p.x, p.y, p.w, p.h, (x, y) => {
