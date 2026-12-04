@@ -592,6 +592,91 @@ const [bfs, awesome, downloads] = await Promise.all([
   });
 }
 
+function poster(label, x, y, size, { anchor = 'start', face = THEME.title, shadow = GTA.shade, track = 0 } = {}) {
+  const d = outline(BLACK, label, x, y, size, { anchor, track });
+  const drop = (size * 0.07).toFixed(1), stroke = (size * 0.11).toFixed(1);
+  return `<path d="${d}" transform="translate(${drop} ${drop})" fill="${shadow}" stroke="${shadow}" stroke-width="${stroke}" stroke-linejoin="round"/><path d="${d}" fill="${face}" stroke="${GTA.outline}" stroke-width="${stroke}" stroke-linejoin="round" paint-order="stroke fill"/>`;
+}
+
+async function photo(file, w, h, [fx, fy], zoom = 1) {
+  const source = path.join(ROOT, 'assets', 'gta', file);
+  const { width: sw, height: sh } = await sharp(source).metadata();
+  const cw = Math.min(sw, (sh * w) / h) / zoom, ch = (cw * h) / w;
+  const left = Math.round(Math.min(sw - cw, Math.max(0, fx * sw - cw / 2))), top = Math.round(Math.min(sh - ch, Math.max(0, fy * sh - ch / 2)));
+  const jpeg = await sharp(source).extract({ left, top, width: Math.round(cw), height: Math.round(ch) }).resize(Math.round(w * 2), Math.round(h * 2)).modulate({ saturation: 1.12 }).jpeg({ quality: 70, mozjpeg: true }).toBuffer();
+  return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
+}
+
+{
+  const theme = THEME;
+  const contributions = JSON.parse(fs.readFileSync(path.join(ROOT, 'profile', 'contrib', 'contributions.json'), 'utf8'));
+  const mergeRate = JSON.parse(fs.readFileSync(path.join(ROOT, 'profile', 'contrib', 'merge-rate.json'), 'utf8'));
+  const merged = contributions.reduce((sum, { prs }) => sum + prs, 0);
+  const weekly = Math.floor(downloads.reduce((sum, n) => sum + n, 0) / 1e6);
+  const TONES = {
+    pink: { base: '#E23E93', dots: GTA.orange, label: GTA.ink, shadow: '#7A1450' },
+    violet: { base: '#2E0F57', dots: GTA.pink, label: THEME.title, shadow: GTA.shade },
+    orange: { base: '#F0782F', dots: '#FFE2B8', label: GTA.ink, shadow: '#7A2A12' },
+    teal: { base: '#0C5F6B', dots: GTA.teal, label: THEME.title, shadow: '#052A31' },
+  };
+  const panels = [
+    { x: 8, y: 8, w: 300, h: 150, file: 'region-vice-city.webp', focus: [0.5, 0.55] },
+    { x: 314, y: 8, w: 170, h: 150, stat: String(merged), label: ['pull requests', 'merged'], tone: 'pink' },
+    { x: 490, y: 8, w: 338, h: 150, file: 'hero-vice-city-sign.webp', focus: [0.5, 0.6] },
+    { x: 8, y: 164, w: 170, h: 170, stat: `${mergeRate.rate}%`, label: ['merge rate', 'upstream PRs'], tone: 'violet' },
+    { x: 184, y: 164, w: 474, h: 170, name: true },
+    { x: 664, y: 164, w: 164, h: 170, file: 'hero-helicopter.webp', focus: [0.68, 0.42], zoom: 1.25 },
+    { x: 8, y: 340, w: 250, h: 152, file: 'hero-gas-station.webp', focus: [0.55, 0.42] },
+    { x: 264, y: 340, w: 150, h: 152, stat: String(contributions.length), label: ['repositories', 'contributed to'], tone: 'orange' },
+    { x: 420, y: 340, w: 220, h: 152, file: 'hero-iguana.webp', focus: [0.6, 0.5] },
+    { x: 646, y: 340, w: 182, h: 152, stat: `${weekly}M`, label: ['weekly downloads', 'of libraries I fix'], tone: 'teal' },
+  ];
+  const height = 500;
+  let css = '@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}.kb{transform-box:fill-box;transform-origin:center;animation:kb 18s ease-in-out infinite alternate}';
+  const body = [];
+  for (const [i, p] of panels.entries()) {
+    const clip = `<clipPath id="p${i}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="5"/></clipPath>`;
+    let inner;
+    if (p.file) {
+      inner = `<image class="kb" style="animation-delay:${(-i * 3.7).toFixed(1)}s" href="${await photo(p.file, p.w, p.h, p.focus, p.zoom)}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMid slice"/>`;
+    } else if (p.stat) {
+      const tone = TONES[p.tone];
+      const dots = await dither(p.x, p.y, p.w, p.h, (x, y) => {
+        const t = ((x - p.x) / p.w + (y - p.y) / p.h) / 2;
+        const clearOfLabel = Math.min(1, Math.max(0, (p.y + p.h - 64 - y) / 14));
+        return [...rgb(tone.dots), 0.9 * Math.max(0, 1 - t * 1.25) ** 1.4 * clearOfLabel];
+      }, 1);
+      const size = Math.min(p.h * 0.46, (p.w - 34) / (width(BLACK, p.stat, 1) * 1.02));
+      const lines = p.label.map((line, n) => text(BOLD, line.toUpperCase(), p.x + 16, p.y + p.h - 34 + n * 16, 12, tone.label, { track: 1.1 })).join('');
+      inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${tone.base}"/>${dots}${poster(p.stat, p.x + 14, p.y + p.h * 0.56, size, { shadow: tone.shadow })}${lines}`;
+    } else {
+      const role = 'FULL STACK TYPESCRIPT DEVELOPER', roleSize = 13.5, roleTrack = 1.2;
+      const clear = p.x + 24 + width(BOLD, role, roleSize, roleTrack) + 14;
+      const horizonY = p.y + 138, half = p.x + p.w * 0.84;
+      const sun = { x: half + 4, y: p.y + 104, r: 50 };
+      const SUNSET = ramp([[0, '#FFE2B8', 1], [0.45, GTA.orange, 1], [1, GTA.pink, 1]]);
+      const glow = await dither(p.x, p.y + 30, p.w, p.h - 30, (x, y) => {
+        const inside = Math.hypot(x - sun.x, y - sun.y) < sun.r && y < horizonY;
+        const band = (y - (sun.y - 6)) % 13;
+        if (inside && !(y > sun.y - 6 && band < 3 + (y - sun.y) / 9)) return SUNSET((y - sun.y + sun.r) / (sun.r * 1.6));
+        const [red, green, blue, level] = HAZE((horizonY - y) / 1.6);
+        return [red, green, blue, level * Math.max(0, 1 - Math.abs(x - half) / 240) * Math.min(1, Math.max(0, (x - clear) / 40))];
+      }, 1);
+      const palms = grove([
+        { x: p.x + 340, y: p.y + p.h, h: 96, lean: -10, seed: 101 }, { x: p.x + 362, y: p.y + p.h, h: 70, lean: 8, seed: 103, s: 0.85 },
+        { x: p.x + 452, y: p.y + p.h, h: 110, lean: 9, seed: 107 },
+      ]);
+      inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${GTA.ink}"/>${sunGlow('namesun', half, horizonY, 300, 70, 0.6)}${glow}${palms}`
+        + `${poster('IBRAHIM', p.x + 22, p.y + 66, 50, { shadow: GTA.pink, track: 0.5 })}${poster('ELKAMALI', p.x + 22, p.y + 118, 50, { shadow: GTA.pink, track: 0.5 })}`
+        + text(BOLD, role, p.x + 24, p.y + 150, roleSize, GTA.orange, { track: roleTrack });
+    }
+    const edge = `<rect x="${p.x + 0.75}" y="${p.y + 0.75}" width="${p.w - 1.5}" height="${p.h - 1.5}" rx="4.5" fill="none" stroke="${THEME.title}" stroke-opacity=".9" stroke-width="1.5"/>`;
+    body.push(rise(i, `${clip}<g clip-path="url(#p${i})">${inner}</g>${edge}`));
+  }
+  const title = `Ibrahim Elkamali, Full Stack TypeScript Developer, on a cover-style grid of Vice City scenes. ${merged} pull requests merged, ${mergeRate.rate}% merge rate, ${contributions.length} repositories contributed to, ${weekly}M weekly npm downloads across the libraries I contribute to.`;
+  card('cover.svg', { height, theme: { ...theme, bg: GTA.shade }, title, css, body: body.join('') });
+}
+
 tab('tab-experience.svg', 'Experience', 8);
 tab('tab-stack.svg', 'Tech stack');
 tab('tab-projects.svg', 'Projects');

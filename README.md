@@ -8,15 +8,16 @@ Istanbul, Turkey · from Ukraine 🇺🇦 · 3+ years professional experience
 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ibrahimelkamali@gmail.com"><img src="./assets/buttons/contact.svg" alt="Contact me" /></a>
 <a href="https://elkamali.dev/"><img src="./assets/buttons/portfolio.svg" alt="Portfolio" /></a>
 <a href="https://github.com/Marve10s/Marve10s/raw/main/assets/Ibrahim%20Elkamali%20Resume.pdf"><img src="./assets/buttons/resume.svg" alt="Resume" /></a>
-<img src="./assets/buttons/divider.svg" alt="" />
+<a href="https://github.com/Marve10s"><img src="./assets/buttons/divider.svg" alt="" /></a>
 <a href="https://t.me/TheCr1nge"><img src="./assets/buttons/telegram.svg" alt="Telegram" /></a>
 <a href="https://x.com/IbrahimElkamali"><img src="./assets/buttons/x.svg" alt="X" /></a>
 <a href="https://www.linkedin.com/in/ibrahim-elkamali-94a466292"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" /></a>
-<img src="./assets/buttons/divider.svg" alt="" />
-<img src="https://marve10s-profile-views.vercel.app/api/views" alt="Profile views" />
+<a href="https://github.com/Marve10s"><img src="./assets/buttons/divider.svg" alt="" /></a>
+<a href="https://github.com/Marve10s"><img src="https://marve10s-profile-views.vercel.app/api/views" alt="Profile views" /></a>
 </p>
 
 <p align="center">
+<img align="top" src="./assets/profile/cover.svg" width="100%" alt="Ibrahim Elkamali on a cover-style grid of Vice City scenes from GTA VI, with stat panels: pull requests merged, merge rate, repositories contributed to and weekly npm downloads of the libraries I contribute to." />
 <img align="top" src="./assets/profile/tab-experience.svg" width="100%" alt="Experience" />
 <a href="https://listening.com"><img align="top" src="./assets/profile/tile-listening.svg" width="423" alt="Listening.com: Senior Full Stack Engineer, Dec 2024 to now. Runs the platform for 11k+ monthly users, from Kubernetes and GPU workers to the web, mobile, desktop and extension apps." /></a><a href="https://www.upwork.com/freelancers/~010112495fc6870d30"><img align="top" src="./assets/profile/tile-upwork.svg" width="423" alt="Upwork: Full Stack TypeScript Developer, Jun 2024 to now. Built client apps and worked on GiftSong.ai, an AI song gift app with 148k users and 650k+ songs (38k+ hours of audio)." /></a>
 <img align="top" src="./assets/profile/tab-stack.svg" width="100%" alt="Tech stack" />
