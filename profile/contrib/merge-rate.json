@@ -1,6 +1,6 @@
 {
-  "landed": 300,
-  "declined": 24,
+  "landed": 301,
+  "declined": 23,
   "rate": 93,
   "declinedPulls": [
     "https://github.com/openai/codex/pull/8348",
@@ -21,7 +21,6 @@
     "https://github.com/Effect-TS/effect/pull/10246",
     "https://github.com/Effect-TS/effect/pull/10352",
     "https://github.com/pingdotgg/t3code/pull/30801",
-    "https://github.com/sveltejs/svelte/pull/19188",
     "https://github.com/mui/material-ui/pull/49738",
     "https://github.com/pingdotgg/t3code/pull/33802",
     "https://github.com/mui/material-ui/pull/49836",
@@ -29,6 +28,7 @@
     "https://github.com/Effect-TS/effect/pull/11005"
   ],
   "relandedPulls": [
+    "https://github.com/sveltejs/svelte/pull/19188",
     "https://github.com/solidjs/solid/pull/5169",
     "https://github.com/solidjs/solid/pull/5172",
     "https://github.com/solidjs/solid/pull/5175",
