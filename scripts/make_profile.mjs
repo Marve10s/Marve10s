@@ -629,7 +629,7 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
     { x: 8, y: 340, w: 250, h: 152, file: 'hero-gas-station.webp', focus: [0.55, 0.42] },
     { x: 264, y: 340, w: 150, h: 152, stat: String(contributions.length), label: ['repositories', 'contributed to'], tone: 'orange' },
     { x: 420, y: 340, w: 220, h: 152, file: 'hero-iguana.webp', focus: [0.6, 0.5] },
-    { x: 646, y: 340, w: 182, h: 152, stat: `${weekly}M`, label: ['weekly downloads', 'of libraries I fix'], tone: 'teal' },
+    { x: 646, y: 340, w: 182, h: 152, stat: `${weekly}M`, label: ['weekly downloads', 'of libs I have', 'contributions in'], tone: 'teal' },
   ];
   const height = 500;
   const ORDER = [4, 1, 3, 0, 2, 5, 7, 9, 6, 8];
@@ -648,12 +648,12 @@ async function photo(file, w, h, [fx, fy], zoom = 1) {
       const tone = TONES[p.tone];
       const dots = await dither(p.x, p.y, p.w, p.h, (x, y) => {
         const t = ((x - p.x) / p.w + (y - p.y) / p.h) / 2;
-        const clearOfLabel = Math.min(1, Math.max(0, (p.y + p.h - 64 - y) / 14));
+        const clearOfLabel = Math.min(1, Math.max(0, (p.y + p.h - 48 - (p.label.length - 1) * 16 - y) / 14));
         return [...rgb(tone.dots), 0.9 * Math.max(0, 1 - t * 1.25) ** 1.4 * clearOfLabel];
       }, 1);
       const size = Math.min(p.h * 0.46, (p.w - 34) / (width(BLACK, p.stat, 1) * 1.02));
-      const lines = p.label.map((line, n) => text(BOLD, line.toUpperCase(), p.x + 16, p.y + p.h - 34 + n * 16, 12, tone.label, { track: 1.1 })).join('');
-      inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${tone.base}"/>${dots}<g class="slam" ${after(0.3)}>${poster(p.stat, p.x + 14, p.y + p.h * 0.56, size, { shadow: tone.shadow })}</g>${lines}`;
+      const lines = p.label.map((line, n) => text(BOLD, line.toUpperCase(), p.x + 16, p.y + p.h - 18 - (p.label.length - 1 - n) * 16, 12, tone.label, { track: 1.1 })).join('');
+      inner = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${tone.base}"/>${dots}<g class="slam" ${after(0.3)}>${poster(p.stat, p.x + 14, Math.min(p.y + p.h * 0.56, p.y + p.h - 44 - (p.label.length - 1) * 16), size, { shadow: tone.shadow })}</g>${lines}`;
     } else {
       const role = 'FULL STACK TYPESCRIPT DEVELOPER', roleSize = 13.5, roleTrack = 1.2;
       const clear = p.x + 24 + width(BOLD, role, roleSize, roleTrack) + 14;
