@@ -1,7 +1,7 @@
 [
   {
     "fullName": "Effect-TS/effect",
-    "stars": 17920,
+    "stars": 17927,
     "prs": 126,
     "pulls": [
       {
@@ -24,7 +24,7 @@
   },
   {
     "fullName": "solidjs/solid",
-    "stars": 37134,
+    "stars": 37062,
     "prs": 47,
     "pulls": [
       {
@@ -47,7 +47,7 @@
   },
   {
     "fullName": "pingdotgg/t3code",
-    "stars": 96064,
+    "stars": 97231,
     "prs": 43,
     "pulls": [
       {
@@ -70,7 +70,7 @@
   },
   {
     "fullName": "Emanuele-web04/synara",
-    "stars": 2442,
+    "stars": 2445,
     "prs": 36,
     "pulls": [
       {
@@ -93,7 +93,7 @@
   },
   {
     "fullName": "mui/material-ui",
-    "stars": 99475,
+    "stars": 99479,
     "prs": 17,
     "pulls": [
       {
@@ -116,7 +116,7 @@
   },
   {
     "fullName": "margelo/nitro-ui",
-    "stars": 1800,
+    "stars": 1813,
     "prs": 6,
     "pulls": [
       {
@@ -139,7 +139,7 @@
   },
   {
     "fullName": "sharkdp/bat",
-    "stars": 61913,
+    "stars": 61844,
     "prs": 4,
     "pulls": [
       {
@@ -162,7 +162,7 @@
   },
   {
     "fullName": "react/react-native",
-    "stars": 127089,
+    "stars": 127098,
     "prs": 3,
     "pulls": [
       {
@@ -184,7 +184,7 @@
   },
   {
     "fullName": "alchemy-run/alchemy",
-    "stars": 2378,
+    "stars": 2392,
     "prs": 3,
     "pulls": [
       {
@@ -207,7 +207,7 @@
   },
   {
     "fullName": "sveltejs/svelte",
-    "stars": 90288,
+    "stars": 90222,
     "prs": 2,
     "pulls": [
       {
@@ -220,7 +220,7 @@
   },
   {
     "fullName": "withastro/astro",
-    "stars": 64695,
+    "stars": 64633,
     "prs": 2,
     "pulls": [
       {
@@ -305,7 +305,7 @@
   },
   {
     "fullName": "trpc/trpc",
-    "stars": 41085,
+    "stars": 41022,
     "prs": 1,
     "pulls": [
       {
@@ -318,7 +318,7 @@
   },
   {
     "fullName": "floating-ui/floating-ui",
-    "stars": 32945,
+    "stars": 32946,
     "prs": 1,
     "pulls": [
       {
@@ -331,7 +331,7 @@
   },
   {
     "fullName": "cheeriojs/cheerio",
-    "stars": 30572,
+    "stars": 30574,
     "prs": 1,
     "pulls": [
       {
@@ -344,7 +344,7 @@
   },
   {
     "fullName": "immerjs/immer",
-    "stars": 28999,
+    "stars": 28998,
     "prs": 1,
     "pulls": [
       {
@@ -357,21 +357,21 @@
   },
   {
     "fullName": "oxc-project/oxc",
-    "stars": 23896,
+    "stars": 23908,
     "prs": 1,
     "pulls": [],
     "image": "data:image/jpeg;base64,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"
   },
   {
     "fullName": "e2e-inc/e2e",
-    "stars": 15019,
+    "stars": 15052,
     "prs": 1,
     "pulls": [],
     "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAACvUlEQVR4nOyZTUgUYRjH/7Ot+blUZhBiBhWRYocMBJVgO1QH6WIdQg/bNdhj1KWCiAjq0i0i+jgUQRB93LKCjNA+ILNMjb5HyWCXDWNZc7PdcOQ/NJs5xuzUO7PP/5nD89O9/Hj3eefl3WB1JItCSoCNCIuwCIuwCIuwCIuwCIuwCIuwCIuwCIuwb4SDbNxK9i9vkDSNnUeFj+9Gx2aCXW70Inqa4FFhTUNAmeWVGXZhhu/2I/6VYJehEXauRXPpXjrcgDXVBKMeDGJ4lGBNXQ1a6wlG6TF09RE8scLtLdjRQjBq/4U/CjetxeGO3O9FV5/McD5mOPDPXr/ZbH4+rOgMLy5H6UKCUeMppCYJ1pQVY1EZwajJ70gkCYrP8JFObN1AcJabj3H0CkFZ4coQaqoIzrKkgp36M6xs8r/CT98iuIDgLP3v2aksfPY29BhCpbnv1fEUwWcrDODQLqxaTjBqy0FVhAtuhl0Rdu3UoOrBo7YKRdZZGYkjPUXw3wzrcXZAtA3bGgl2uT+AE9cIHhL+tWqXoXE1wS56jJ23ZljluL7C7z7j0SuCXd6MsfPWptWwEiVFBKNe6phIE/y3wqf2zHLwGHT/vkpmeJYZlk0rH5vWgYsoL849ePj2pBVtQ/M6grPcG8CZWwRlV7huBcLrCc4y9oWdzLBCM6zH8PwDwVlG416Y4ZlnaSh330okkfxGsKaiBJXW+7qJNGLz/kXqP6+weemxs9Wk6WffeVzqJljT3oxjEYJRd54hcpLgiRnWNPu/zPGvOT6sqHABbVozz+Vu9A6bNP08ec3ut/QMYe85glGfEuy8smmZ2d6EjfO+AHjxEVd7CN5aYTOb6tEZJtjl+kPXhWWG8zTDZmUymPpBsEsmww6enWHVUnBfaREWYREWYREWYREWYREWYREWYREWYREWYf8J/xwAB5WbUZdw5rQAAAAASUVORK5CYII="
   },
   {
     "fullName": "rolldown/rolldown",
-    "stars": 14243,
+    "stars": 14246,
     "prs": 1,
     "pulls": [
       {
@@ -384,7 +384,7 @@
   },
   {
     "fullName": "TanStack/virtual",
-    "stars": 7233,
+    "stars": 7237,
     "prs": 1,
     "pulls": [
       {
@@ -397,7 +397,7 @@
   },
   {
     "fullName": "voidzero-dev/vite-plus",
-    "stars": 6768,
+    "stars": 6773,
     "prs": 1,
     "pulls": [
       {
@@ -449,7 +449,7 @@
   },
   {
     "fullName": "Effect-TS/tsgo",
-    "stars": 373,
+    "stars": 375,
     "prs": 1,
     "pulls": [
       {
