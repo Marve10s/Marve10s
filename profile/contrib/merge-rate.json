@@ -1,7 +1,7 @@
 {
-  "landed": 344,
+  "landed": 346,
   "declined": 24,
-  "rate": 93,
+  "rate": 94,
   "declinedPulls": [
     "https://github.com/openai/codex/pull/8348",
     "https://github.com/pingdotgg/t3code/pull/1308",
