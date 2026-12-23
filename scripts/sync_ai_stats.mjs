@@ -21,6 +21,13 @@ const snapshot = {
   last7Days: stats.recent.last7Days,
   last30Days: stats.recent.last30Days,
   days: stats.ai.days.map(({ date, value, inferredFromGitHub }) => ({ date, value, inferred: Boolean(inferredFromGitHub) })),
+  github: {
+    mergedPullRequests: stats.github.mergedPullRequests,
+    commits: stats.github.commits,
+    commitsSince: stats.github.commitsSince,
+    contributions: stats.github.total,
+    days: stats.github.days.map(({ date, value }) => ({ date, value })),
+  },
 };
 
 const target = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'profile', 'ai-stats.json');

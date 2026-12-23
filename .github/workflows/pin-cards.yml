@@ -8,7 +8,9 @@ on:
     paths:
       - ".github/workflows/pin-cards.yml"
       - "profile/generate-pins.mjs"
+      - "profile/ai-stats.json"
       - "scripts/make_profile.mjs"
+      - "scripts/draw.mjs"
       - "scripts/icons.json"
 
 concurrency:

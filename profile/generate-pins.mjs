@@ -486,20 +486,22 @@ const contributions = await Promise.all(CONTRIBUTIONS.map((contribution) => fetc
 const { declined, relanded } = await declinedPulls(contributions);
 const listed = new Map(contributions.map((contribution) => [contribution.fullName.toLowerCase(), contribution]));
 const configured = new Set(CONTRIBUTIONS.map(({ owner, repo }) => `${owner}/${repo}`.toLowerCase()));
-for (const { key } of relanded) {
-  const contribution = listed.get(key);
-  if (contribution) contribution.prs += 1;
+const externallyMerged = [...mergedPulls].filter(([, pulls]) => pulls.some(({ external }) => external)).map(([key]) => key);
+const discoveredRepos = [...new Set([...externallyMerged, ...relanded.map(({ key }) => key)])]
+  .filter((key) => !configured.has(key) && !listed.has(key));
+for (const key of discoveredRepos) {
+  const [owner, repo] = key.split("/");
+  const contribution = await fetchContribution({ owner, repo }, mergedPulls);
+  contributions.push(contribution);
+  listed.set(key, contribution);
 }
-const unlistedMerged = [...mergedPulls]
-  .filter(([key]) => !configured.has(key) && !listed.has(key))
-  .reduce((sum, [, pulls]) => sum + pulls.filter(({ external }) => external).length, 0);
-const unlistedRelanded = relanded.filter(({ key }) => !listed.has(key)).length;
-const landed = contributions.reduce((sum, { prs }) => sum + prs, 0) + unlistedMerged + unlistedRelanded;
+for (const { key } of relanded) listed.get(key).prs += 1;
+const landed = contributions.reduce((sum, { prs }) => sum + prs, 0);
 for (const contribution of contributions) delete contribution.landedNumbers;
 contributions.sort((a, b) => b.prs - a.prs || b.stars - a.stars);
 const contribDir = fileURLToPath(new URL("./contrib/", import.meta.url));
 rmSync(contribDir, { recursive: true, force: true });
 mkdirSync(contribDir, { recursive: true });
 writeFileSync(`${contribDir}contributions.json`, `${JSON.stringify(contributions, null, 2)}\n`);
-writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ landed, declined: declined.length, rate: Math.round((landed / (landed + declined.length)) * 100), declinedPulls: declined, relandedPulls: relanded.map(({ url }) => url) }, null, 2)}\n`);
+writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ updatedOn: new Date().toISOString().slice(0, 10), landed, declined: declined.length, rate: Math.round((landed / (landed + declined.length)) * 100), declinedPulls: declined, relandedPulls: relanded.map(({ url }) => url) }, null, 2)}\n`);
 console.log(`Generated data for ${contributions.length} repos`);
