@@ -33,7 +33,7 @@ const HIGHLIGHTS = [
   { glyph: 'googlechrome', title: '2,000', label: 'Chrome extension users' },
   { glyph: 'smartphone', title: 'Mobile', label: 'Rewrote the Flutter app in React Native. Cut load time by 82% and JavaScript bundle size by 53%.' },
   { glyph: 'radio', title: 'Conversion', label: 'Built streaming PDF-to-audio conversion and rewrote speech rules in Rust.' },
-  { glyph: 'shield-check', title: 'Security', label: 'Defended Listening against a cyberattack targeting service credentials.' },
+  { glyph: 'shield-check', title: 'Security', label: 'Protected company service credentials during a targeted attack.' },
 ];
 
 const BENCHMARKS = [
