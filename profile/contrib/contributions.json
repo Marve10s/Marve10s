@@ -1,7 +1,7 @@
 [
   {
     "fullName": "Effect-TS/effect",
-    "stars": 18041,
+    "stars": 18048,
     "prs": 136,
     "pulls": [
       {
@@ -24,7 +24,7 @@
   },
   {
     "fullName": "solidjs/solid",
-    "stars": 37279,
+    "stars": 37289,
     "prs": 60,
     "pulls": [
       {
@@ -47,7 +47,7 @@
   },
   {
     "fullName": "pingdotgg/t3code",
-    "stars": 111180,
+    "stars": 112412,
     "prs": 56,
     "pulls": [
       {
@@ -70,7 +70,7 @@
   },
   {
     "fullName": "Emanuele-web04/synara",
-    "stars": 2471,
+    "stars": 2475,
     "prs": 36,
     "pulls": [
       {
@@ -93,9 +93,14 @@
   },
   {
     "fullName": "mui/material-ui",
-    "stars": 99569,
-    "prs": 17,
+    "stars": 99578,
+    "prs": 18,
     "pulls": [
+      {
+        "title": "[menu list] Stop typeahead from blocking keyboard shortcuts",
+        "number": 50156,
+        "mergedAt": "2026-12-25T16:31:12Z"
+      },
       {
         "title": "[input base] Run onInvalid on the native input",
         "number": 49839,
@@ -105,18 +110,13 @@
         "title": "[table pagination] Preserve select classes with custom slot props",
         "number": 49838,
         "mergedAt": "2026-11-30T13:11:51Z"
-      },
-      {
-        "title": "[slider] Move Home and End to the first and last marks",
-        "number": 49837,
-        "mergedAt": "2026-11-30T12:07:30Z"
       }
     ],
     "image": "data:image/png;base64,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"
   },
   {
     "fullName": "margelo/nitro-ui",
-    "stars": 2015,
+    "stars": 2040,
     "prs": 6,
     "pulls": [
       {
@@ -139,7 +139,7 @@
   },
   {
     "fullName": "sharkdp/bat",
-    "stars": 61871,
+    "stars": 61893,
     "prs": 4,
     "pulls": [
       {
@@ -162,7 +162,7 @@
   },
   {
     "fullName": "pixijs/pixijs",
-    "stars": 49313,
+    "stars": 49329,
     "prs": 4,
     "pulls": [
       {
@@ -185,7 +185,7 @@
   },
   {
     "fullName": "react/react-native",
-    "stars": 127231,
+    "stars": 127241,
     "prs": 3,
     "pulls": [
       {
@@ -207,7 +207,7 @@
   },
   {
     "fullName": "alchemy-run/alchemy",
-    "stars": 2487,
+    "stars": 2490,
     "prs": 3,
     "pulls": [
       {
@@ -230,7 +230,7 @@
   },
   {
     "fullName": "sveltejs/svelte",
-    "stars": 90358,
+    "stars": 90392,
     "prs": 2,
     "pulls": [
       {
@@ -243,7 +243,7 @@
   },
   {
     "fullName": "withastro/astro",
-    "stars": 64870,
+    "stars": 64897,
     "prs": 2,
     "pulls": [
       {
@@ -279,7 +279,7 @@
   },
   {
     "fullName": "immerjs/immer",
-    "stars": 28995,
+    "stars": 28996,
     "prs": 2,
     "pulls": [
       {
@@ -297,7 +297,7 @@
   },
   {
     "fullName": "e2e-inc/e2e",
-    "stars": 15374,
+    "stars": 15388,
     "prs": 2,
     "pulls": [
       {
@@ -346,7 +346,7 @@
   },
   {
     "fullName": "rust-unofficial/awesome-rust",
-    "stars": 61864,
+    "stars": 61893,
     "prs": 1,
     "pulls": [
       {
@@ -359,7 +359,7 @@
   },
   {
     "fullName": "react-hook-form/react-hook-form",
-    "stars": 44964,
+    "stars": 44963,
     "prs": 1,
     "pulls": [
       {
@@ -372,7 +372,7 @@
   },
   {
     "fullName": "trpc/trpc",
-    "stars": 41092,
+    "stars": 41104,
     "prs": 1,
     "pulls": [
       {
@@ -385,7 +385,7 @@
   },
   {
     "fullName": "floating-ui/floating-ui",
-    "stars": 33063,
+    "stars": 33101,
     "prs": 1,
     "pulls": [
       {
@@ -398,7 +398,7 @@
   },
   {
     "fullName": "cheeriojs/cheerio",
-    "stars": 30569,
+    "stars": 30571,
     "prs": 1,
     "pulls": [
       {
@@ -411,14 +411,14 @@
   },
   {
     "fullName": "oxc-project/oxc",
-    "stars": 24022,
+    "stars": 24036,
     "prs": 1,
     "pulls": [],
     "image": "data:image/jpeg;base64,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"
   },
   {
     "fullName": "rolldown/rolldown",
-    "stars": 14191,
+    "stars": 14194,
     "prs": 1,
     "pulls": [
       {
@@ -431,7 +431,7 @@
   },
   {
     "fullName": "TanStack/virtual",
-    "stars": 7268,
+    "stars": 7271,
     "prs": 1,
     "pulls": [
       {
@@ -444,7 +444,7 @@
   },
   {
     "fullName": "voidzero-dev/vite-plus",
-    "stars": 6826,
+    "stars": 6829,
     "prs": 1,
     "pulls": [
       {
@@ -457,7 +457,7 @@
   },
   {
     "fullName": "middleapi/orpc",
-    "stars": 5845,
+    "stars": 5849,
     "prs": 1,
     "pulls": [
       {
@@ -470,7 +470,7 @@
   },
   {
     "fullName": "dcastil/tailwind-merge",
-    "stars": 5709,
+    "stars": 5710,
     "prs": 1,
     "pulls": [
       {
@@ -509,7 +509,7 @@
   },
   {
     "fullName": "alchemy-run/distilled",
-    "stars": 577,
+    "stars": 578,
     "prs": 1,
     "pulls": [
       {
@@ -561,7 +561,7 @@
   },
   {
     "fullName": "modevol-com/gqloom",
-    "stars": 106,
+    "stars": 107,
     "prs": 1,
     "pulls": [
       {
