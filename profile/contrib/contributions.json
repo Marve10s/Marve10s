@@ -1,7 +1,7 @@
 [
   {
     "fullName": "Effect-TS/effect",
-    "stars": 18048,
+    "stars": 18057,
     "prs": 136,
     "pulls": [
       {
@@ -24,7 +24,7 @@
   },
   {
     "fullName": "solidjs/solid",
-    "stars": 37289,
+    "stars": 37300,
     "prs": 60,
     "pulls": [
       {
@@ -47,7 +47,7 @@
   },
   {
     "fullName": "pingdotgg/t3code",
-    "stars": 112412,
+    "stars": 113457,
     "prs": 56,
     "pulls": [
       {
@@ -70,7 +70,7 @@
   },
   {
     "fullName": "Emanuele-web04/synara",
-    "stars": 2475,
+    "stars": 2478,
     "prs": 36,
     "pulls": [
       {
@@ -93,7 +93,7 @@
   },
   {
     "fullName": "mui/material-ui",
-    "stars": 99578,
+    "stars": 99591,
     "prs": 18,
     "pulls": [
       {
@@ -116,7 +116,7 @@
   },
   {
     "fullName": "margelo/nitro-ui",
-    "stars": 2040,
+    "stars": 2052,
     "prs": 6,
     "pulls": [
       {
@@ -139,7 +139,7 @@
   },
   {
     "fullName": "sharkdp/bat",
-    "stars": 61893,
+    "stars": 61912,
     "prs": 4,
     "pulls": [
       {
@@ -162,7 +162,7 @@
   },
   {
     "fullName": "pixijs/pixijs",
-    "stars": 49329,
+    "stars": 49355,
     "prs": 4,
     "pulls": [
       {
@@ -185,7 +185,7 @@
   },
   {
     "fullName": "react/react-native",
-    "stars": 127241,
+    "stars": 127245,
     "prs": 3,
     "pulls": [
       {
@@ -207,7 +207,7 @@
   },
   {
     "fullName": "alchemy-run/alchemy",
-    "stars": 2490,
+    "stars": 2493,
     "prs": 3,
     "pulls": [
       {
@@ -230,7 +230,7 @@
   },
   {
     "fullName": "sveltejs/svelte",
-    "stars": 90392,
+    "stars": 90451,
     "prs": 2,
     "pulls": [
       {
@@ -243,7 +243,7 @@
   },
   {
     "fullName": "withastro/astro",
-    "stars": 64897,
+    "stars": 64927,
     "prs": 2,
     "pulls": [
       {
@@ -261,7 +261,7 @@
   },
   {
     "fullName": "ianstormtaylor/slate",
-    "stars": 31759,
+    "stars": 31760,
     "prs": 2,
     "pulls": [
       {
@@ -279,7 +279,7 @@
   },
   {
     "fullName": "immerjs/immer",
-    "stars": 28996,
+    "stars": 28995,
     "prs": 2,
     "pulls": [
       {
@@ -297,7 +297,7 @@
   },
   {
     "fullName": "e2e-inc/e2e",
-    "stars": 15388,
+    "stars": 15399,
     "prs": 2,
     "pulls": [
       {
@@ -310,7 +310,7 @@
   },
   {
     "fullName": "nicklockwood/SwiftFormat",
-    "stars": 8979,
+    "stars": 8980,
     "prs": 2,
     "pulls": [
       {
@@ -346,7 +346,7 @@
   },
   {
     "fullName": "rust-unofficial/awesome-rust",
-    "stars": 61893,
+    "stars": 61935,
     "prs": 1,
     "pulls": [
       {
@@ -359,7 +359,7 @@
   },
   {
     "fullName": "react-hook-form/react-hook-form",
-    "stars": 44963,
+    "stars": 44965,
     "prs": 1,
     "pulls": [
       {
@@ -372,7 +372,7 @@
   },
   {
     "fullName": "trpc/trpc",
-    "stars": 41104,
+    "stars": 41119,
     "prs": 1,
     "pulls": [
       {
@@ -385,7 +385,7 @@
   },
   {
     "fullName": "floating-ui/floating-ui",
-    "stars": 33101,
+    "stars": 33137,
     "prs": 1,
     "pulls": [
       {
@@ -398,7 +398,7 @@
   },
   {
     "fullName": "cheeriojs/cheerio",
-    "stars": 30571,
+    "stars": 30570,
     "prs": 1,
     "pulls": [
       {
@@ -411,14 +411,14 @@
   },
   {
     "fullName": "oxc-project/oxc",
-    "stars": 24036,
+    "stars": 24049,
     "prs": 1,
     "pulls": [],
     "image": "data:image/jpeg;base64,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"
   },
   {
     "fullName": "rolldown/rolldown",
-    "stars": 14194,
+    "stars": 14195,
     "prs": 1,
     "pulls": [
       {
@@ -431,7 +431,7 @@
   },
   {
     "fullName": "TanStack/virtual",
-    "stars": 7271,
+    "stars": 7273,
     "prs": 1,
     "pulls": [
       {
@@ -444,7 +444,7 @@
   },
   {
     "fullName": "voidzero-dev/vite-plus",
-    "stars": 6829,
+    "stars": 6830,
     "prs": 1,
     "pulls": [
       {
@@ -483,7 +483,7 @@
   },
   {
     "fullName": "semlinker/awesome-typescript",
-    "stars": 4045,
+    "stars": 4044,
     "prs": 1,
     "pulls": [
       {
