@@ -1,7 +1,7 @@
 [
   {
     "fullName": "Effect-TS/effect",
-    "stars": 18106,
+    "stars": 18113,
     "prs": 136,
     "pulls": [
       {
@@ -24,7 +24,7 @@
   },
   {
     "fullName": "solidjs/solid",
-    "stars": 37298,
+    "stars": 37299,
     "prs": 63,
     "pulls": [
       {
@@ -47,7 +47,7 @@
   },
   {
     "fullName": "pingdotgg/t3code",
-    "stars": 118616,
+    "stars": 119651,
     "prs": 56,
     "pulls": [
       {
@@ -70,7 +70,7 @@
   },
   {
     "fullName": "Emanuele-web04/synara",
-    "stars": 2497,
+    "stars": 2500,
     "prs": 36,
     "pulls": [
       {
@@ -93,7 +93,7 @@
   },
   {
     "fullName": "mui/material-ui",
-    "stars": 99617,
+    "stars": 99622,
     "prs": 18,
     "pulls": [
       {
@@ -116,7 +116,7 @@
   },
   {
     "fullName": "margelo/nitro-ui",
-    "stars": 2073,
+    "stars": 2077,
     "prs": 6,
     "pulls": [
       {
@@ -139,7 +139,7 @@
   },
   {
     "fullName": "sharkdp/bat",
-    "stars": 61998,
+    "stars": 62049,
     "prs": 4,
     "pulls": [
       {
@@ -162,7 +162,7 @@
   },
   {
     "fullName": "pixijs/pixijs",
-    "stars": 49404,
+    "stars": 49414,
     "prs": 4,
     "pulls": [
       {
@@ -185,7 +185,7 @@
   },
   {
     "fullName": "react/react-native",
-    "stars": 127264,
+    "stars": 127272,
     "prs": 3,
     "pulls": [
       {
@@ -207,7 +207,7 @@
   },
   {
     "fullName": "alchemy-run/alchemy",
-    "stars": 2517,
+    "stars": 2521,
     "prs": 3,
     "pulls": [
       {
@@ -230,7 +230,7 @@
   },
   {
     "fullName": "sveltejs/svelte",
-    "stars": 90594,
+    "stars": 90660,
     "prs": 2,
     "pulls": [
       {
@@ -243,7 +243,7 @@
   },
   {
     "fullName": "withastro/astro",
-    "stars": 65061,
+    "stars": 65120,
     "prs": 2,
     "pulls": [
       {
@@ -279,7 +279,7 @@
   },
   {
     "fullName": "immerjs/immer",
-    "stars": 28993,
+    "stars": 28992,
     "prs": 2,
     "pulls": [
       {
@@ -297,7 +297,7 @@
   },
   {
     "fullName": "e2e-inc/e2e",
-    "stars": 15475,
+    "stars": 15501,
     "prs": 2,
     "pulls": [
       {
@@ -327,8 +327,21 @@
     "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IiMxMTExMTQiLz4KICA8c3ZnIHg9IjI0IiB5PSIyNyIgd2lkdGg9IjgwIiBoZWlnaHQ9Ijc1IiB2aWV3Qm94PSIwIDAgMTY2IDE1NS4zIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMjcuNSIgeTE9IjMiIHgyPSIxNTIiIHkyPSI2My41Ij48c3RvcCBvZmZzZXQ9Ii4xIiBzdG9wLWNvbG9yPSIjNzZiM2UxIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iI2RjZjJmZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc2YjNlMSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9Ijk1LjgiIHkxPSIzMi42IiB4Mj0iNzQiIHkyPSIxMDUuMiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzZiM2UxIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzQzNzdiYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFmM2I3NyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjE4LjQiIHkxPSI2NC4yIiB4Mj0iMTQ0LjMiIHkyPSIxNDkuOCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzE1YWE5Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzUxOGFjOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMxNWFhOSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9Ijc1LjIiIHkxPSI3NC41IiB4Mj0iMjQuNCIgeTI9IjI2MC44Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0Mzc3YmIiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjMWEzMzZiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWEzMzZiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTE2MyAzNVMxMTAtNCA2OSA1bC0zIDFjLTYgMi0xMSA1LTE0IDlsLTIgMy0xNSAyNiAyNiA1YzExIDcgMjUgMTAgMzggN2w0NiA5IDE4LTMweiIgZmlsbD0iIzc2YjNlMSIvPjxwYXRoIGQ9Ik0xNjMgMzVTMTEwLTQgNjkgNWwtMyAxYy02IDItMTEgNS0xNCA5bC0yIDMtMTUgMjYgMjYgNWMxMSA3IDI1IDEwIDM4IDdsNDYgOSAxOC0zMHoiIG9wYWNpdHk9Ii4zIiBmaWxsPSJ1cmwoI2EpIi8+PHBhdGggZD0iTTUyIDM1bC00IDFjLTE3IDUtMjIgMjEtMTMgMzUgMTAgMTMgMzEgMjAgNDggMTVsNjItMjFTOTIgMjYgNTIgMzV6IiBmaWxsPSIjNTE4YWM4Ii8+PHBhdGggZD0iTTUyIDM1bC00IDFjLTE3IDUtMjIgMjEtMTMgMzUgMTAgMTMgMzEgMjAgNDggMTVsNjItMjFTOTIgMjYgNTIgMzV6IiBvcGFjaXR5PSIuMyIgZmlsbD0idXJsKCNiKSIvPjxwYXRoIGQ9Ik0xMzQgODBhNDUgNDUgMCAwMC00OC0xNUwyNCA4NSA0IDEyMGwxMTIgMTkgMjAtMzZjNC03IDMtMTUtMi0yM3oiIGZpbGw9InVybCgjYykiLz48cGF0aCBkPSJNMTE0IDExNWE0NSA0NSAwIDAwLTQ4LTE1TDQgMTIwczUzIDQwIDk0IDMwbDMtMWMxNy01IDIzLTIxIDEzLTM0eiIgZmlsbD0idXJsKCNkKSIvPjwvc3ZnPgo8L3N2Zz4K"
   },
   {
+    "fullName": "openclaw/openclaw",
+    "stars": 397220,
+    "prs": 1,
+    "pulls": [
+      {
+        "title": "fix: keep text attachments that look like images or videos readable",
+        "number": 237278,
+        "mergedAt": "2026-12-31T17:15:00Z"
+      }
+    ],
+    "image": "data:image/jpeg;base64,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"
+  },
+  {
     "fullName": "rust-unofficial/awesome-rust",
-    "stars": 62077,
+    "stars": 62116,
     "prs": 1,
     "pulls": [
       {
@@ -341,7 +354,7 @@
   },
   {
     "fullName": "react-hook-form/react-hook-form",
-    "stars": 44968,
+    "stars": 44971,
     "prs": 1,
     "pulls": [
       {
@@ -354,7 +367,7 @@
   },
   {
     "fullName": "trpc/trpc",
-    "stars": 41162,
+    "stars": 41174,
     "prs": 1,
     "pulls": [
       {
@@ -367,7 +380,7 @@
   },
   {
     "fullName": "floating-ui/floating-ui",
-    "stars": 33184,
+    "stars": 33186,
     "prs": 1,
     "pulls": [
       {
@@ -393,14 +406,14 @@
   },
   {
     "fullName": "oxc-project/oxc",
-    "stars": 24101,
+    "stars": 24125,
     "prs": 1,
     "pulls": [],
     "image": "data:image/jpeg;base64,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"
   },
   {
     "fullName": "rolldown/rolldown",
-    "stars": 14202,
+    "stars": 14207,
     "prs": 1,
     "pulls": [
       {
@@ -413,7 +426,7 @@
   },
   {
     "fullName": "TanStack/virtual",
-    "stars": 7276,
+    "stars": 7278,
     "prs": 1,
     "pulls": [
       {
@@ -426,7 +439,7 @@
   },
   {
     "fullName": "voidzero-dev/vite-plus",
-    "stars": 6842,
+    "stars": 6847,
     "prs": 1,
     "pulls": [
       {
@@ -439,7 +452,7 @@
   },
   {
     "fullName": "middleapi/orpc",
-    "stars": 5857,
+    "stars": 5869,
     "prs": 1,
     "pulls": [
       {
@@ -478,7 +491,7 @@
   },
   {
     "fullName": "react-hook-form/resolvers",
-    "stars": 2270,
+    "stars": 2271,
     "prs": 1,
     "pulls": [
       {
@@ -491,7 +504,7 @@
   },
   {
     "fullName": "alchemy-run/distilled",
-    "stars": 584,
+    "stars": 586,
     "prs": 1,
     "pulls": [
       {
@@ -582,7 +595,7 @@
   },
   {
     "fullName": "rjdellecese/effect-units",
-    "stars": 30,
+    "stars": 31,
     "prs": 1,
     "pulls": [
       {
