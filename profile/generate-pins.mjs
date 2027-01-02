@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,8 +18,8 @@ const REPOS = [
 
 // Without a logo, a contribution shows the owner's GitHub avatar.
 const CONTRIBUTIONS = [
-  { owner: "pingdotgg", repo: "t3code", logo: "t3code.svg", takenOver: [13257] },
-  { owner: "Effect-TS", repo: "effect", logo: "effect.png", takenOver: [8470] },
+  { owner: "pingdotgg", repo: "t3code", logo: "t3code.svg" },
+  { owner: "Effect-TS", repo: "effect", logo: "effect.png" },
   { owner: "Emanuele-web04", repo: "synara", logo: "synara.png" },
   // React Native lands PRs through Meta's tooling, which closes them instead of merging, so count landed commits.
   { owner: "react", repo: "react-native", logo: "react-native.svg", countCommits: true },
@@ -40,12 +40,12 @@ const CONTRIBUTIONS = [
   { owner: "TanStack", repo: "virtual" },
   { owner: "sharkdp", repo: "bat" },
   { owner: "cheeriojs", repo: "cheerio" },
-  { owner: "oxc-project", repo: "oxc", takenOver: [26926] },
-  { owner: "e2e-inc", repo: "e2e", takenOver: [873] },
+  { owner: "oxc-project", repo: "oxc" },
+  { owner: "e2e-inc", repo: "e2e" },
   { owner: "pixijs", repo: "pixijs" },
   { owner: "rust-unofficial", repo: "awesome-rust" },
   { owner: "semlinker", repo: "awesome-typescript" },
-  { owner: "nicklockwood", repo: "SwiftFormat", logo: "swift.svg" },
+  { owner: "swiftformat", repo: "SwiftFormat", logo: "swift.svg" },
   { owner: "voidzero-dev", repo: "vite-plus", logo: "vite-plus.svg" },
   { owner: "react-hook-form", repo: "resolvers" },
   { owner: "ryansolid", repo: "dom-expressions", logo: "solid.svg" },
@@ -63,9 +63,26 @@ const CONTRIBUTIONS = [
   { owner: "leonitousconforti", repo: "eftar", logo: "effect.png" },
 ];
 
-const NOT_DECLINED = {
+const adopted = {
   "pingdotgg/t3code": {
-    21754: "taken over in #22902 with authorship kept",
+    13257: [18208, "Settings text for provider updates"],
+    21754: [22902, "Resume fallback for the latest conversation turn"],
+  },
+  "effect-ts/effect": {
+    9464: [9786, "OpenAPI test expectation for optional query parameters"],
+    9619: [9864, "JSON round-trip test for undefined record values"],
+    9923: [9943, "Removing a missing key from the file store"],
+    9926: [9997, "Percent decoding in OpenTelemetry resource attributes"],
+    9928: [9951, "SQL request batching across transactions"],
+  },
+  "oxc-project/oxc": { 26926: [27119, "Formatter regression fixtures for comments in test calls"] },
+};
+
+const NOT_DECLINED = {
+  "middleapi/orpc": { 2616: "credited bug report, independently fixed in #2617" },
+  "e2e-inc/e2e": { 873: "reproduction, replaced by #881" },
+  "pingdotgg/t3code": {
+    33802: "closed as a duplicate of #39471",
     13264: "closed for the orchestration V2 rewrite, landed again as #19636",
     14933: "closed in a policy cleanup, landed again as #19636",
     1569: "superseded by the same change on main",
@@ -81,12 +98,8 @@ const NOT_DECLINED = {
     38668: "closed by the open PR limit for new contributors",
   },
   "effect-ts/effect": {
-    9923: "landed through #9943",
-    9464: "taken over in #9786",
-    9926: "folded into #9997",
+    8470: "replaced by a different export strategy in #8482",
     9616: "replaced by #9696",
-    9619: "replaced by #9864",
-    9928: "replaced by #9951",
     8649: "superseded by #8932",
   },
   "babel/babel": { 18337: "duplicate of #18331" },
@@ -330,11 +343,11 @@ async function graphql(query, variables) {
   return body.data;
 }
 
-const MERGED_PRS_QUERY = `query($login: String!, $cursor: String) {
+const ACTIVE_PRS_QUERY = `query($login: String!, $cursor: String) {
   user(login: $login) {
-    pullRequests(first: 100, states: MERGED, after: $cursor) {
+    pullRequests(first: 100, states: [MERGED, OPEN], after: $cursor) {
       pageInfo { hasNextPage endCursor }
-      nodes { title number mergedAt repository { nameWithOwner isPrivate owner { login } } }
+      nodes { title number state mergedAt repository { nameWithOwner isPrivate owner { login } } }
     }
   }
 }`;
@@ -352,9 +365,10 @@ const CLOSED_PRS_QUERY = `query($login: String!, $cursor: String) {
             ... on CrossReferencedEvent {
               source {
                 ... on PullRequest {
-                  merged
+                  number merged
                   author { login }
                   repository { nameWithOwner }
+                  mergeCommit { authors(first: 10) { nodes { user { login } } } }
                   commits(first: 50) { nodes { commit { authors(first: 3) { nodes { user { login } } } } } }
                 }
               }
@@ -367,12 +381,7 @@ const CLOSED_PRS_QUERY = `query($login: String!, $cursor: String) {
 }`;
 
 async function declinedPulls(contributions) {
-  const excused = new Map(
-    CONTRIBUTIONS.map(({ takenOver = [] }, at) => [
-      contributions[at].fullName.toLowerCase(),
-      new Set([...takenOver, ...contributions[at].landedNumbers]),
-    ])
-  );
+  const excused = new Map(contributions.map(({ fullName, landedNumbers }) => [fullName.toLowerCase(), new Set(landedNumbers)]));
   const declined = [];
   const relanded = [];
   let cursor = null;
@@ -381,14 +390,16 @@ async function declinedPulls(contributions) {
     for (const { number, repository, closed, references } of pullRequests.nodes) {
       const key = repository.nameWithOwner.toLowerCase();
       const closer = closed.nodes[0]?.actor?.login;
-      if (repository.isPrivate || repository.owner.login === OWNER || closer === OWNER) continue;
-      if (excused.get(key)?.has(number) || NOT_DECLINED[key]?.[number]) continue;
+      if (repository.isPrivate || repository.owner.login === OWNER) continue;
+      if (excused.get(key)?.has(number)) continue;
       const url = `https://github.com/${repository.nameWithOwner}/pull/${number}`;
       const landedThrough = references.nodes
         .map(({ source }) => source)
         .filter((pull) => pull?.merged && pull.repository.nameWithOwner.toLowerCase() === key);
-      if (landedThrough.some((pull) => !isOwnPull(pull) && carriesOwnerCommits(pull))) relanded.push({ key, url });
-      else if (!landedThrough.some(isOwnPull)) declined.push(url);
+      const replacement = landedThrough.find((pull) => !isOwnPull(pull) && carriesOwnerCommits(pull));
+      const [upstream, note] = adopted[key]?.[number] ?? [replacement?.number, "Commit carried forward"];
+      if (upstream) relanded.push({ key, url, number, upstream, note });
+      else if (closer !== OWNER && !NOT_DECLINED[key]?.[number] && !landedThrough.some(isOwnPull)) declined.push(url);
     }
     cursor = pullRequests.pageInfo.hasNextPage ? pullRequests.pageInfo.endCursor : null;
   } while (cursor);
@@ -397,24 +408,28 @@ async function declinedPulls(contributions) {
 
 const isOwnPull = (pull) => pull.author?.login === OWNER;
 const carriesOwnerCommits = (pull) =>
+  pull.mergeCommit?.authors.nodes.some(({ user }) => user?.login === OWNER) ||
   pull.commits.nodes.some(({ commit }) => commit.authors.nodes.some(({ user }) => user?.login === OWNER));
 
 const RECENT_PULLS = 3;
 const newestFirst = (pulls) => pulls.sort((a, b) => b.mergedAt.localeCompare(a.mergedAt)).slice(0, RECENT_PULLS);
 
-async function mergedPullsByRepo() {
+async function publicPullsByRepo() {
+  const open = new Map();
   const pulls = new Map();
   let cursor = null;
   do {
-    const { pullRequests } = (await graphql(MERGED_PRS_QUERY, { login: OWNER, cursor })).user;
-    for (const { repository, title, number, mergedAt } of pullRequests.nodes) {
+    const { pullRequests } = (await graphql(ACTIVE_PRS_QUERY, { login: OWNER, cursor })).user;
+    for (const { repository, title, number, state, mergedAt } of pullRequests.nodes) {
       const key = repository.nameWithOwner.toLowerCase();
-      const external = !repository.isPrivate && repository.owner.login !== OWNER;
-      pulls.set(key, [...(pulls.get(key) ?? []), { title, number, mergedAt, external }]);
+      if (repository.isPrivate || repository.owner.login === OWNER) continue;
+      const name = repository.nameWithOwner;
+      if (state === "OPEN") open.set(name, [...(open.get(name) ?? []), number]);
+      else pulls.set(key, [...(pulls.get(key) ?? []), { title, number, mergedAt }]);
     }
     cursor = pullRequests.pageInfo.hasNextPage ? pullRequests.pageInfo.endCursor : null;
   } while (cursor);
-  return pulls;
+  return { mergedPulls: pulls, openPulls: Object.fromEntries([...open].sort(([a], [b]) => a.localeCompare(b))) };
 }
 
 async function fetchRepo({ owner, repo, ...card }) {
@@ -445,16 +460,15 @@ async function landedCommits(owner, repo) {
   });
 }
 
-async function fetchContribution({ owner, repo, logo, countCommits = false, takenOver = [] }, mergedPulls) {
-  const [data, landed, image] = await Promise.all([
-    gh(`repos/${owner}/${repo}`),
-    countCommits ? landedCommits(owner, repo) : (mergedPulls.get(`${owner}/${repo}`.toLowerCase()) ?? []),
-    logo ? logoDataUri(logo) : avatarDataUri(owner),
-  ]);
+async function fetchContribution({ owner, repo, logo, countCommits = false }, mergedPulls) {
+  const data = await gh(`repos/${owner}/${repo}`);
+  if (data.private || data.owner.login === OWNER) throw new Error(`Expected a public external repository: ${data.full_name}`);
+  const landed = countCommits ? await landedCommits(data.owner.login, data.name) : (mergedPulls.get(data.full_name.toLowerCase()) ?? []);
+  const image = logo ? logoDataUri(logo) : await avatarDataUri(data.owner.login);
   return {
     fullName: data.full_name,
     stars: data.stargazers_count,
-    prs: landed.length + takenOver.length,
+    prs: landed.length,
     pulls: newestFirst(landed.map(({ title, number, mergedAt }) => ({ title, number, mergedAt }))),
     image,
     landedNumbers: landed.flatMap(({ number }) => (number ? [number] : [])),
@@ -481,14 +495,13 @@ for (const data of results) {
 }
 console.log(`Generated ${results.length} pin cards`);
 
-const mergedPulls = await mergedPullsByRepo();
+const { mergedPulls, openPulls } = await publicPullsByRepo();
 const contributions = await Promise.all(CONTRIBUTIONS.map((contribution) => fetchContribution(contribution, mergedPulls)));
 const { declined, relanded } = await declinedPulls(contributions);
 const listed = new Map(contributions.map((contribution) => [contribution.fullName.toLowerCase(), contribution]));
-const configured = new Set(CONTRIBUTIONS.map(({ owner, repo }) => `${owner}/${repo}`.toLowerCase()));
-const externallyMerged = [...mergedPulls].filter(([, pulls]) => pulls.some(({ external }) => external)).map(([key]) => key);
-const discoveredRepos = [...new Set([...externallyMerged, ...relanded.map(({ key }) => key)])]
-  .filter((key) => !configured.has(key) && !listed.has(key));
+if (listed.size !== contributions.length) throw new Error("Two configured repositories resolve to the same project");
+const discoveredRepos = [...new Set([...mergedPulls.keys(), ...relanded.map(({ key }) => key)])]
+  .filter((key) => !listed.has(key));
 for (const key of discoveredRepos) {
   const [owner, repo] = key.split("/");
   const contribution = await fetchContribution({ owner, repo }, mergedPulls);
@@ -496,12 +509,66 @@ for (const key of discoveredRepos) {
   listed.set(key, contribution);
 }
 for (const { key } of relanded) listed.get(key).prs += 1;
+for (const { fullName, prs } of contributions) if (!prs) throw new Error(`No accepted changes found for ${fullName}`);
 const landed = contributions.reduce((sum, { prs }) => sum + prs, 0);
 for (const contribution of contributions) delete contribution.landedNumbers;
 contributions.sort((a, b) => b.prs - a.prs || b.stars - a.stars);
 const contribDir = fileURLToPath(new URL("./contrib/", import.meta.url));
-rmSync(contribDir, { recursive: true, force: true });
 mkdirSync(contribDir, { recursive: true });
 writeFileSync(`${contribDir}contributions.json`, `${JSON.stringify(contributions, null, 2)}\n`);
-writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ updatedOn: new Date().toISOString().slice(0, 10), landed, declined: declined.length, rate: Math.round((landed / (landed + declined.length)) * 100), declinedPulls: declined, relandedPulls: relanded.map(({ url }) => url) }, null, 2)}\n`);
+writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ updatedOn: new Date().toISOString().slice(0, 10), landed, declined: declined.length, rate: Math.round((landed / (landed + declined.length)) * 100), declinedPulls: declined, openPulls, relandedPulls: relanded.map(({ url }) => url) }, null, 2)}\n`);
 console.log(`Generated data for ${contributions.length} repos`);
+
+const prLink = (repo, number) => `[#${number}](https://github.com/${repo}/pull/${number})`;
+const index = [
+  "# Open source contributions",
+  "",
+  `I contributed ${landed} changes across ${contributions.length} repositories. Each original pull request counts once, including changes maintainers imported or merged through another pull request.`,
+  "",
+  "## Accepted changes",
+  "",
+  "| Repository | Accepted | Evidence |",
+  "| --- | ---: | --- |",
+  ...contributions.map(({ fullName, prs }) => {
+    const key = fullName.toLowerCase();
+    const evidence = [];
+    if (mergedPulls.has(key)) evidence.push(`[Merged PRs](https://github.com/${fullName}/pulls?q=is%3Apr+is%3Amerged+author%3A${OWNER})`);
+    if (key === "react/react-native") evidence.push(`[Imported commits](https://github.com/${fullName}/commits?author=${OWNER})`);
+    for (const item of relanded.filter((pull) => pull.key === key)) evidence.push(prLink(fullName, item.upstream));
+    return `| [${fullName}](https://github.com/${fullName}) | ${prs} | ${evidence.join(" · ")} |`;
+  }),
+  "",
+  "## Changes merged through another PR",
+  "",
+  "| Repository | My PR | Merged PR | What carried over |",
+  "| --- | --- | --- | --- |",
+  ...relanded.map(({ key, number, upstream, note }) => {
+    const { fullName } = listed.get(key);
+    return `| ${fullName} | ${prLink(fullName, number)} | ${prLink(fullName, upstream)} | ${note} |`;
+  }),
+  "",
+  "Meta imported my React Native fixes for [iOS resource bundles](https://github.com/react/react-native/commit/d45fc2d2895057cec5acbd857a2150d10b35a378) and [URL parameter sorting](https://github.com/react/react-native/commit/778fef746dd8bc6585b5c01556ab8c625ae0d967) directly.",
+  "",
+  "## Open pull requests",
+  "",
+  ...Object.entries(openPulls).map(([repo, numbers]) => `- **${repo}** ${numbers.map((n) => prLink(repo, n)).join(" · ")}`),
+  "",
+  "## Other contributions",
+  "",
+  "These are separate from the accepted PR count.",
+  "",
+  "- [Listening for Cursor](https://github.com/ListeningApp/listening-cursor-plugin/commit/ac9a26c32c2e344c0bb070d06270a1d86bcdcf28) was a direct commit that added the plugin.",
+  "- [oRPC](https://github.com/middleapi/orpc/pull/2617) credited my report about how OpenAPI encodes sets in query strings.",
+  "- I shared a [reproduction for e2e](https://github.com/e2e-inc/e2e/pull/873) that showed why wait times grew after replay.",
+  "- [Effect](https://github.com/Effect-TS/effect/pull/8470) adopted a different fix for string lengths in exported JSON Schema.",
+  "",
+  "## Personal repositories",
+  "",
+  ...(await gh(`users/${OWNER}/repos?type=owner&sort=created&per_page=100`))
+    .filter((repo) => !repo.private && !repo.fork && repo.created_at >= "2026-01-01")
+    .map(({ name, html_url }) => `- [${name}](${html_url})`),
+  "",
+  `[All public repositories](https://github.com/${OWNER}?tab=repositories)`,
+  "",
+];
+writeFileSync(`${contribDir}README.md`, index.join("\n"));

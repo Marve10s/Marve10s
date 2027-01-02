@@ -95,6 +95,7 @@ const [betterFullstack, awesomeEffect, downloads] = await Promise.all([
 ]);
 
 const merged = sum(contributions.map(({ prs }) => prs));
+const openCount = Object.values(mergeRate.openPulls).flat().length;
 const byRepo = new Map(contributions.map((repo) => [repo.fullName.toLowerCase(), repo]));
 const libraries = LIBRARIES
   .flatMap((library) => {
@@ -121,9 +122,9 @@ for (const layout of LAYOUTS) {
   const pitch = paragraph([
     ['I build web, mobile and desktop apps at ', strong],
     ['Listening.com', linked],
-    ['. I run the speech service that turns research papers into audio. Maintainers have merged ', strong],
-    [`${merged} of my pull requests`, linked],
-    [` into ${named.join(', ')} and ${contributions.length - named.length} other open source projects.`, strong],
+    ['. I run the speech service that turns research papers into audio. Maintainers have accepted ', strong],
+    [`${merged} of my changes`, linked],
+    [` in ${named.join(', ')} and ${contributions.length - named.length} other open source projects.`, strong],
   ], x, top + size * 0.82, w, size, lead, { track: -0.028 });
   const factsTop = top + pitch.lines * lead + 20;
   const columns = wide ? [0, 174, 332, 494] : [0, 200, 0, 200];
@@ -137,7 +138,7 @@ for (const layout of LAYOUTS) {
   publish('intro', layout, {
     first: true,
     height: factsTop + (wide ? 72 : 164) + layout.bottom,
-    title: `Ibrahim Elkamali, Senior Full Stack Engineer. I build web, mobile and desktop apps at Listening.com. Maintainers have merged ${merged} of my pull requests into ${contributions.length} open source projects. Based in Istanbul, from Odesa.`,
+    title: `Ibrahim Elkamali, Senior Full Stack Engineer. I build web, mobile and desktop apps at Listening.com. Maintainers have accepted ${merged} of my changes in ${contributions.length} open source projects. Based in Istanbul, from Odesa.`,
     body: `${mark}${pitch.svg}${facts}`,
   });
 }
@@ -284,7 +285,7 @@ for (const layout of LAYOUTS) {
 for (const layout of LAYOUTS) {
   const { x, w } = layout, wide = layout === WIDE, head = heading(layout, 'Contributions'), right = x + w;
   const npm = `${Math.round(sum(downloads) / 1e6)}M`;
-  const totals = [[String(merged), 'Merged PRs'], [String(contributions.length), 'Repositories'], [`${mergeRate.rate}%`, 'Merge rate'], [npm, 'Weekly npm downloads']];
+  const totals = [[String(merged), 'Accepted PRs'], [String(contributions.length), 'Repositories'], [`${mergeRate.rate}%`, 'Acceptance rate'], [npm, 'Weekly npm downloads']];
   const summary = totals.map(([value, label], i) => wide
     ? figure(value, label, x + [0, 176, 352, 526][i], head.top)
     : figure(value, label, x + (i % 2) * 200, head.top + Math.floor(i / 2) * 58, 23)).join('');
@@ -304,7 +305,7 @@ for (const layout of LAYOUTS) {
   y += 44 + report.height;
   const starsX = x + 150, prsX = x + 268, usersX = x + 330;
   const columns = wide
-    ? [['Repository', x, 'start'], ['GitHub stars', starsX, 'start'], ['Merged PRs', prsX, 'middle'], ['Used by', usersX, 'start']]
+    ? [['Repository', x, 'start'], ['GitHub stars', starsX, 'start'], ['Accepted PRs', prsX, 'middle'], ['Used by', usersX, 'start']]
       .map(([label, left, anchor]) => text(label, left, y + 12, 12.5, { font: MEDIUM, fill: COLOR.soft, anchor })).join('')
     : '';
   if (wide) y += 22;
@@ -327,11 +328,11 @@ for (const layout of LAYOUTS) {
     .filter((repo, at, all) => all.findIndex(({ image }) => image === repo.image) === at)
     .slice(0, 6);
   const logos = teased.map(({ image }, i) => picture(image, right - 26 - (teased.length - i) * 25, y + 13, 19, 19, 5, `more${i}`)).join('');
-  const more = `${line(x, y, w)}${text(`${others.length} more repositories`, x, y + 27, 14, { font: BOLD, track: -0.01 })}${logos}${icon('arrow-right', right - 16, y + 14.5, 16, COLOR.text)}`;
+  const more = `${line(x, y, w)}${text(`${others.length} more repos · ${openCount} open PRs`, x, y + 27, 14, { font: BOLD, track: -0.01 })}${logos}${icon('arrow-right', right - 16, y + 14.5, 16, COLOR.text)}`;
 
   publish('contributions', layout, {
     height: y + 32 + layout.bottom,
-    title: `${merged} merged pull requests across ${contributions.length} repositories. ${mergeRate.rate}% merge rate, not counting withdrawals, takeovers, stale closures and rewrites. ${npm} weekly npm downloads across the listed libraries. 3 confirmed vulnerabilities reported in Effect, one rated high severity. ${libraries.map(({ name, prs, users }) => `${name}: ${plural(prs, 'PR')}, used by ${users.join(', ')}`).join('. ')}.`,
+    title: `${merged} accepted changes across ${contributions.length} repositories. ${mergeRate.rate}% acceptance rate. Excludes withdrawals, duplicates, stale closures and rewrites. ${npm} weekly npm downloads across the listed libraries. 3 confirmed vulnerabilities reported in Effect, one rated high severity. ${libraries.map(({ name, prs, users }) => `${name}: ${plural(prs, 'PR')}, used by ${users.join(', ')}`).join('. ')}.`,
     body: `${head.svg}${summary}${adopters}${security}${columns}${rows}${more}`,
   });
 }

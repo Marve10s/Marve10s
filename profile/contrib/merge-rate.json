@@ -1,8 +1,8 @@
 {
   "updatedOn": "2027-01-02",
-  "landed": 371,
-  "declined": 26,
-  "rate": 93,
+  "landed": 379,
+  "declined": 24,
+  "rate": 94,
   "declinedPulls": [
     "https://github.com/openai/codex/pull/8348",
     "https://github.com/pingdotgg/t3code/pull/1308",
@@ -24,14 +24,119 @@
     "https://github.com/pingdotgg/t3code/pull/30801",
     "https://github.com/alchemy-run/alchemy/pull/3158",
     "https://github.com/mui/material-ui/pull/49738",
-    "https://github.com/pingdotgg/t3code/pull/33802",
     "https://github.com/mui/material-ui/pull/49836",
     "https://github.com/Effect-TS/effect/pull/10837",
     "https://github.com/Effect-TS/effect/pull/11005",
-    "https://github.com/mui/material-ui/pull/50157",
-    "https://github.com/middleapi/orpc/pull/2616"
+    "https://github.com/mui/material-ui/pull/50157"
   ],
+  "openPulls": {
+    "affaan-m/ECC": [
+      4657,
+      4658
+    ],
+    "better-auth/better-auth": [
+      8481
+    ],
+    "Effect-TS/effect": [
+      10122,
+      11526,
+      11596,
+      11597,
+      12267,
+      12271
+    ],
+    "excalidraw/excalidraw": [
+      12554,
+      12555
+    ],
+    "ionic-team/ionic-framework": [
+      31634
+    ],
+    "jbt95/openapi-effect": [
+      1
+    ],
+    "localsend/localsend": [
+      3673,
+      3674,
+      3675
+    ],
+    "lodash/lodash": [
+      6298
+    ],
+    "margelo/nitro-ui": [
+      947,
+      949,
+      954,
+      973
+    ],
+    "mermaid-js/mermaid": [
+      8517,
+      8518
+    ],
+    "pingdotgg/t3code": [
+      42144,
+      59263,
+      65584
+    ],
+    "pixijs/pixijs": [
+      12519,
+      12520,
+      12523,
+      12525,
+      12527,
+      12528
+    ],
+    "react/react-native": [
+      59464,
+      59466
+    ],
+    "realm/SwiftLint": [
+      6954,
+      6962
+    ],
+    "sharkdp/bat": [
+      4109
+    ],
+    "solidjs/solid": [
+      5295,
+      5439,
+      5662,
+      5664
+    ],
+    "sproott/effect-atom-svelte": [
+      1
+    ],
+    "sveltejs/kit": [
+      17470
+    ],
+    "TanStack/router": [
+      8488,
+      8724
+    ],
+    "vercel/next.js": [
+      100023
+    ],
+    "vitejs/vite": [
+      23776
+    ],
+    "voidhashcom/effect-query": [
+      30
+    ],
+    "withastro/astro": [
+      18957,
+      18958,
+      18959
+    ]
+  },
   "relandedPulls": [
+    "https://github.com/oxc-project/oxc/pull/26926",
+    "https://github.com/pingdotgg/t3code/pull/13257",
+    "https://github.com/Effect-TS/effect/pull/9464",
+    "https://github.com/pingdotgg/t3code/pull/21754",
+    "https://github.com/Effect-TS/effect/pull/9619",
+    "https://github.com/Effect-TS/effect/pull/9923",
+    "https://github.com/Effect-TS/effect/pull/9926",
+    "https://github.com/Effect-TS/effect/pull/9928",
     "https://github.com/sveltejs/svelte/pull/19188",
     "https://github.com/solidjs/solid/pull/5169",
     "https://github.com/solidjs/solid/pull/5172",
