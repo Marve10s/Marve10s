@@ -4,54 +4,62 @@ I contributed 379 changes across 46 repositories. Each original pull request cou
 
 ## Accepted changes
 
-| Repository | Accepted | Evidence |
-| --- | ---: | --- |
-| [Effect-TS/effect](https://github.com/Effect-TS/effect) | 140 | [Merged PRs](https://github.com/Effect-TS/effect/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#9786](https://github.com/Effect-TS/effect/pull/9786) · [#9864](https://github.com/Effect-TS/effect/pull/9864) · [#9943](https://github.com/Effect-TS/effect/pull/9943) · [#9997](https://github.com/Effect-TS/effect/pull/9997) · [#9951](https://github.com/Effect-TS/effect/pull/9951) |
-| [solidjs/solid](https://github.com/solidjs/solid) | 63 | [Merged PRs](https://github.com/solidjs/solid/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#5190](https://github.com/solidjs/solid/pull/5190) · [#5183](https://github.com/solidjs/solid/pull/5183) · [#5184](https://github.com/solidjs/solid/pull/5184) · [#5288](https://github.com/solidjs/solid/pull/5288) · [#5289](https://github.com/solidjs/solid/pull/5289) |
-| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 57 | [Merged PRs](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#18208](https://github.com/pingdotgg/t3code/pull/18208) · [#22902](https://github.com/pingdotgg/t3code/pull/22902) |
-| [Emanuele-web04/synara](https://github.com/Emanuele-web04/synara) | 36 | [Merged PRs](https://github.com/Emanuele-web04/synara/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [mui/material-ui](https://github.com/mui/material-ui) | 18 | [Merged PRs](https://github.com/mui/material-ui/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [margelo/nitro-ui](https://github.com/margelo/nitro-ui) | 6 | [Merged PRs](https://github.com/margelo/nitro-ui/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [sharkdp/bat](https://github.com/sharkdp/bat) | 4 | [Merged PRs](https://github.com/sharkdp/bat/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [pixijs/pixijs](https://github.com/pixijs/pixijs) | 4 | [Merged PRs](https://github.com/pixijs/pixijs/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | 3 | [Merged PRs](https://github.com/openclaw/openclaw/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [react/react-native](https://github.com/react/react-native) | 3 | [Merged PRs](https://github.com/react/react-native/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [Imported commits](https://github.com/react/react-native/commits?author=Marve10s) |
-| [sveltejs/svelte](https://github.com/sveltejs/svelte) | 3 | [Merged PRs](https://github.com/sveltejs/svelte/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#19540](https://github.com/sveltejs/svelte/pull/19540) |
-| [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | 3 | [Merged PRs](https://github.com/alchemy-run/alchemy/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [withastro/astro](https://github.com/withastro/astro) | 2 | [Merged PRs](https://github.com/withastro/astro/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [ianstormtaylor/slate](https://github.com/ianstormtaylor/slate) | 2 | [Merged PRs](https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [immerjs/immer](https://github.com/immerjs/immer) | 2 | [Merged PRs](https://github.com/immerjs/immer/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [swiftformat/SwiftFormat](https://github.com/swiftformat/SwiftFormat) | 2 | [Merged PRs](https://github.com/swiftformat/SwiftFormat/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [ryansolid/dom-expressions](https://github.com/ryansolid/dom-expressions) | 2 | [Merged PRs](https://github.com/ryansolid/dom-expressions/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 1 | [Merged PRs](https://github.com/affaan-m/ECC/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [rust-unofficial/awesome-rust](https://github.com/rust-unofficial/awesome-rust) | 1 | [Merged PRs](https://github.com/rust-unofficial/awesome-rust/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) | 1 | [Merged PRs](https://github.com/react-hook-form/react-hook-form/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [trpc/trpc](https://github.com/trpc/trpc) | 1 | [Merged PRs](https://github.com/trpc/trpc/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [floating-ui/floating-ui](https://github.com/floating-ui/floating-ui) | 1 | [Merged PRs](https://github.com/floating-ui/floating-ui/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [cheeriojs/cheerio](https://github.com/cheeriojs/cheerio) | 1 | [Merged PRs](https://github.com/cheeriojs/cheerio/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [oxc-project/oxc](https://github.com/oxc-project/oxc) | 1 | [#27119](https://github.com/oxc-project/oxc/pull/27119) |
-| [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | 1 | [Merged PRs](https://github.com/e2e-inc/e2e/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [rolldown/rolldown](https://github.com/rolldown/rolldown) | 1 | [Merged PRs](https://github.com/rolldown/rolldown/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [TanStack/virtual](https://github.com/TanStack/virtual) | 1 | [Merged PRs](https://github.com/TanStack/virtual/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [voidzero-dev/vite-plus](https://github.com/voidzero-dev/vite-plus) | 1 | [Merged PRs](https://github.com/voidzero-dev/vite-plus/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [middleapi/orpc](https://github.com/middleapi/orpc) | 1 | [Merged PRs](https://github.com/middleapi/orpc/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [dcastil/tailwind-merge](https://github.com/dcastil/tailwind-merge) | 1 | [Merged PRs](https://github.com/dcastil/tailwind-merge/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [semlinker/awesome-typescript](https://github.com/semlinker/awesome-typescript) | 1 | [Merged PRs](https://github.com/semlinker/awesome-typescript/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [react-hook-form/resolvers](https://github.com/react-hook-form/resolvers) | 1 | [Merged PRs](https://github.com/react-hook-form/resolvers/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [alchemy-run/distilled](https://github.com/alchemy-run/distilled) | 1 | [Merged PRs](https://github.com/alchemy-run/distilled/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [Effect-TS/tsgo](https://github.com/Effect-TS/tsgo) | 1 | [Merged PRs](https://github.com/Effect-TS/tsgo/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [floydspace/effect-aws](https://github.com/floydspace/effect-aws) | 1 | [Merged PRs](https://github.com/floydspace/effect-aws/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [lucas-barake/effect-form](https://github.com/lucas-barake/effect-form) | 1 | [Merged PRs](https://github.com/lucas-barake/effect-form/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [modevol-com/gqloom](https://github.com/modevol-com/gqloom) | 1 | [Merged PRs](https://github.com/modevol-com/gqloom/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [nounder/effect-start](https://github.com/nounder/effect-start) | 1 | [Merged PRs](https://github.com/nounder/effect-start/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [lloydrichards/effect-boxes](https://github.com/lloydrichards/effect-boxes) | 1 | [Merged PRs](https://github.com/lloydrichards/effect-boxes/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [rjdellecese/effect-units](https://github.com/rjdellecese/effect-units) | 1 | [Merged PRs](https://github.com/rjdellecese/effect-units/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [tobimori/effect-attio](https://github.com/tobimori/effect-attio) | 1 | [Merged PRs](https://github.com/tobimori/effect-attio/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [jarrednorrisdev/effect-atom-svelte](https://github.com/jarrednorrisdev/effect-atom-svelte) | 1 | [Merged PRs](https://github.com/jarrednorrisdev/effect-atom-svelte/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [tatemz/effect-bdd](https://github.com/tatemz/effect-bdd) | 1 | [Merged PRs](https://github.com/tatemz/effect-bdd/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [carloitaben/conform-to-effect](https://github.com/carloitaben/conform-to-effect) | 1 | [Merged PRs](https://github.com/carloitaben/conform-to-effect/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [leonitousconforti/eftar](https://github.com/leonitousconforti/eftar) | 1 | [Merged PRs](https://github.com/leonitousconforti/eftar/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
-| [joepjoosten/effect-avro](https://github.com/joepjoosten/effect-avro) | 1 | [Merged PRs](https://github.com/joepjoosten/effect-avro/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| Repository | Stars | Accepted | Evidence |
+| --- | ---: | ---: | --- |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | 397,286 | 3 | [Merged PRs](https://github.com/openclaw/openclaw/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 333,342 | 1 | [Merged PRs](https://github.com/affaan-m/ECC/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [react/react-native](https://github.com/react/react-native) | 127,281 | 3 | [Merged PRs](https://github.com/react/react-native/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [Imported commits](https://github.com/react/react-native/commits?author=Marve10s) |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 120,877 | 57 | [Merged PRs](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#18208](https://github.com/pingdotgg/t3code/pull/18208) · [#22902](https://github.com/pingdotgg/t3code/pull/22902) |
+| [mui/material-ui](https://github.com/mui/material-ui) | 99,619 | 18 | [Merged PRs](https://github.com/mui/material-ui/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [sveltejs/svelte](https://github.com/sveltejs/svelte) | 90,686 | 3 | [Merged PRs](https://github.com/sveltejs/svelte/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#19540](https://github.com/sveltejs/svelte/pull/19540) |
+| [withastro/astro](https://github.com/withastro/astro) | 65,173 | 2 | [Merged PRs](https://github.com/withastro/astro/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [rust-unofficial/awesome-rust](https://github.com/rust-unofficial/awesome-rust) | 62,163 | 1 | [Merged PRs](https://github.com/rust-unofficial/awesome-rust/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [sharkdp/bat](https://github.com/sharkdp/bat) | 62,062 | 4 | [Merged PRs](https://github.com/sharkdp/bat/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [pixijs/pixijs](https://github.com/pixijs/pixijs) | 49,431 | 4 | [Merged PRs](https://github.com/pixijs/pixijs/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) | 44,978 | 1 | [Merged PRs](https://github.com/react-hook-form/react-hook-form/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [trpc/trpc](https://github.com/trpc/trpc) | 41,189 | 1 | [Merged PRs](https://github.com/trpc/trpc/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [solidjs/solid](https://github.com/solidjs/solid) | 37,294 | 63 | [Merged PRs](https://github.com/solidjs/solid/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#5190](https://github.com/solidjs/solid/pull/5190) · [#5183](https://github.com/solidjs/solid/pull/5183) · [#5184](https://github.com/solidjs/solid/pull/5184) · [#5288](https://github.com/solidjs/solid/pull/5288) · [#5289](https://github.com/solidjs/solid/pull/5289) |
+| [floating-ui/floating-ui](https://github.com/floating-ui/floating-ui) | 33,193 | 1 | [Merged PRs](https://github.com/floating-ui/floating-ui/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [ianstormtaylor/slate](https://github.com/ianstormtaylor/slate) | 31,764 | 2 | [Merged PRs](https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [cheeriojs/cheerio](https://github.com/cheeriojs/cheerio) | 30,575 | 1 | [Merged PRs](https://github.com/cheeriojs/cheerio/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [immerjs/immer](https://github.com/immerjs/immer) | 28,994 | 2 | [Merged PRs](https://github.com/immerjs/immer/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [oxc-project/oxc](https://github.com/oxc-project/oxc) | 24,148 | 1 | [#27119](https://github.com/oxc-project/oxc/pull/27119) |
+| [Effect-TS/effect](https://github.com/Effect-TS/effect) | 18,119 | 140 | [Merged PRs](https://github.com/Effect-TS/effect/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) · [#9786](https://github.com/Effect-TS/effect/pull/9786) · [#9864](https://github.com/Effect-TS/effect/pull/9864) · [#9943](https://github.com/Effect-TS/effect/pull/9943) · [#9997](https://github.com/Effect-TS/effect/pull/9997) · [#9951](https://github.com/Effect-TS/effect/pull/9951) |
+| [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | 15,516 | 1 | [Merged PRs](https://github.com/e2e-inc/e2e/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [rolldown/rolldown](https://github.com/rolldown/rolldown) | 14,208 | 1 | [Merged PRs](https://github.com/rolldown/rolldown/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+
+<details>
+<summary>25 more repositories</summary>
+
+| Repository | Stars | Accepted | Evidence |
+| --- | ---: | ---: | --- |
+| [swiftformat/SwiftFormat](https://github.com/swiftformat/SwiftFormat) | 8,981 | 2 | [Merged PRs](https://github.com/swiftformat/SwiftFormat/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [TanStack/virtual](https://github.com/TanStack/virtual) | 7,280 | 1 | [Merged PRs](https://github.com/TanStack/virtual/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [voidzero-dev/vite-plus](https://github.com/voidzero-dev/vite-plus) | 6,849 | 1 | [Merged PRs](https://github.com/voidzero-dev/vite-plus/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [middleapi/orpc](https://github.com/middleapi/orpc) | 5,874 | 1 | [Merged PRs](https://github.com/middleapi/orpc/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [dcastil/tailwind-merge](https://github.com/dcastil/tailwind-merge) | 5,713 | 1 | [Merged PRs](https://github.com/dcastil/tailwind-merge/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [semlinker/awesome-typescript](https://github.com/semlinker/awesome-typescript) | 4,044 | 1 | [Merged PRs](https://github.com/semlinker/awesome-typescript/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | 2,525 | 3 | [Merged PRs](https://github.com/alchemy-run/alchemy/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [Emanuele-web04/synara](https://github.com/Emanuele-web04/synara) | 2,501 | 36 | [Merged PRs](https://github.com/Emanuele-web04/synara/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [react-hook-form/resolvers](https://github.com/react-hook-form/resolvers) | 2,273 | 1 | [Merged PRs](https://github.com/react-hook-form/resolvers/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [margelo/nitro-ui](https://github.com/margelo/nitro-ui) | 2,086 | 6 | [Merged PRs](https://github.com/margelo/nitro-ui/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [ryansolid/dom-expressions](https://github.com/ryansolid/dom-expressions) | 1,018 | 2 | [Merged PRs](https://github.com/ryansolid/dom-expressions/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [alchemy-run/distilled](https://github.com/alchemy-run/distilled) | 585 | 1 | [Merged PRs](https://github.com/alchemy-run/distilled/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [Effect-TS/tsgo](https://github.com/Effect-TS/tsgo) | 386 | 1 | [Merged PRs](https://github.com/Effect-TS/tsgo/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [floydspace/effect-aws](https://github.com/floydspace/effect-aws) | 221 | 1 | [Merged PRs](https://github.com/floydspace/effect-aws/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [lucas-barake/effect-form](https://github.com/lucas-barake/effect-form) | 141 | 1 | [Merged PRs](https://github.com/lucas-barake/effect-form/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [modevol-com/gqloom](https://github.com/modevol-com/gqloom) | 107 | 1 | [Merged PRs](https://github.com/modevol-com/gqloom/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [nounder/effect-start](https://github.com/nounder/effect-start) | 34 | 1 | [Merged PRs](https://github.com/nounder/effect-start/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [lloydrichards/effect-boxes](https://github.com/lloydrichards/effect-boxes) | 33 | 1 | [Merged PRs](https://github.com/lloydrichards/effect-boxes/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [rjdellecese/effect-units](https://github.com/rjdellecese/effect-units) | 31 | 1 | [Merged PRs](https://github.com/rjdellecese/effect-units/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [tobimori/effect-attio](https://github.com/tobimori/effect-attio) | 17 | 1 | [Merged PRs](https://github.com/tobimori/effect-attio/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [jarrednorrisdev/effect-atom-svelte](https://github.com/jarrednorrisdev/effect-atom-svelte) | 13 | 1 | [Merged PRs](https://github.com/jarrednorrisdev/effect-atom-svelte/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [tatemz/effect-bdd](https://github.com/tatemz/effect-bdd) | 12 | 1 | [Merged PRs](https://github.com/tatemz/effect-bdd/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [carloitaben/conform-to-effect](https://github.com/carloitaben/conform-to-effect) | 5 | 1 | [Merged PRs](https://github.com/carloitaben/conform-to-effect/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [leonitousconforti/eftar](https://github.com/leonitousconforti/eftar) | 3 | 1 | [Merged PRs](https://github.com/leonitousconforti/eftar/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+| [joepjoosten/effect-avro](https://github.com/joepjoosten/effect-avro) | 1 | 1 | [Merged PRs](https://github.com/joepjoosten/effect-avro/pulls?q=is%3Apr+is%3Amerged+author%3AMarve10s) |
+
+</details>
 
 ## Changes merged through another PR
 
@@ -74,7 +82,8 @@ I contributed 379 changes across 46 repositories. Each original pull request cou
 
 Meta imported my React Native fixes for [iOS resource bundles](https://github.com/react/react-native/commit/d45fc2d2895057cec5acbd857a2150d10b35a378) and [URL parameter sorting](https://github.com/react/react-native/commit/778fef746dd8bc6585b5c01556ab8c625ae0d967) directly.
 
-## Open pull requests
+<details>
+<summary>51 open pull requests</summary>
 
 - **affaan-m/ECC** [#4657](https://github.com/affaan-m/ECC/pull/4657) · [#4658](https://github.com/affaan-m/ECC/pull/4658)
 - **better-auth/better-auth** [#8481](https://github.com/better-auth/better-auth/pull/8481)
@@ -99,6 +108,8 @@ Meta imported my React Native fixes for [iOS resource bundles](https://github.co
 - **vitejs/vite** [#23776](https://github.com/vitejs/vite/pull/23776)
 - **voidhashcom/effect-query** [#30](https://github.com/voidhashcom/effect-query/pull/30)
 - **withastro/astro** [#18957](https://github.com/withastro/astro/pull/18957) · [#18958](https://github.com/withastro/astro/pull/18958) · [#18959](https://github.com/withastro/astro/pull/18959)
+
+</details>
 
 ## Other contributions
 

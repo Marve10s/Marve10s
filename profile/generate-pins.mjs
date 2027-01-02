@@ -63,6 +63,18 @@ const CONTRIBUTIONS = [
   { owner: "leonitousconforti", repo: "eftar", logo: "effect.png" },
 ];
 
+const featuredStars = 10_000;
+const highlights = {
+  "openclaw/openclaw": ["OpenClaw", "Fixed pasting macOS screenshots"],
+  "affaan-m/ecc": ["ECC", "Fixed saved session aliases"],
+  "rust-unofficial/awesome-rust": ["Awesome Rust", "Added Better Fullstack"],
+  "sharkdp/bat": ["bat", "Fixed filenames that look like flags"],
+  "pixijs/pixijs": ["PixiJS", "Stopped duplicate event handlers"],
+  "ianstormtaylor/slate": ["Slate", "Fixed text and node insertion options"],
+  "oxc-project/oxc": ["Oxc", "Added tests for comment order"],
+  "e2e-inc/e2e": ["e2e", "Kept failures visible when tests skip"],
+};
+
 const adopted = {
   "pingdotgg/t3code": {
     13257: [18208, "Settings text for provider updates"],
@@ -511,8 +523,14 @@ for (const key of discoveredRepos) {
 for (const { key } of relanded) listed.get(key).prs += 1;
 for (const { fullName, prs } of contributions) if (!prs) throw new Error(`No accepted changes found for ${fullName}`);
 const landed = contributions.reduce((sum, { prs }) => sum + prs, 0);
-for (const contribution of contributions) delete contribution.landedNumbers;
-contributions.sort((a, b) => b.prs - a.prs || b.stars - a.stars);
+for (const contribution of contributions) {
+  delete contribution.landedNumbers;
+  if (contribution.stars < featuredStars) continue;
+  const { fullName } = contribution;
+  const [name, detail] = highlights[fullName.toLowerCase()] ?? [fullName.split("/")[1]];
+  contribution.featured = { name, detail };
+}
+contributions.sort((a, b) => b.stars - a.stars || a.fullName.localeCompare(b.fullName));
 const contribDir = fileURLToPath(new URL("./contrib/", import.meta.url));
 mkdirSync(contribDir, { recursive: true });
 writeFileSync(`${contribDir}contributions.json`, `${JSON.stringify(contributions, null, 2)}\n`);
@@ -520,6 +538,20 @@ writeFileSync(`${contribDir}merge-rate.json`, `${JSON.stringify({ updatedOn: new
 console.log(`Generated data for ${contributions.length} repos`);
 
 const prLink = (repo, number) => `[#${number}](https://github.com/${repo}/pull/${number})`;
+const acceptedTable = (projects) => [
+  "| Repository | Stars | Accepted | Evidence |",
+  "| --- | ---: | ---: | --- |",
+  ...projects.map(({ fullName, prs, stars }) => {
+    const key = fullName.toLowerCase();
+    const evidence = [];
+    if (mergedPulls.has(key)) evidence.push(`[Merged PRs](https://github.com/${fullName}/pulls?q=is%3Apr+is%3Amerged+author%3A${OWNER})`);
+    if (key === "react/react-native") evidence.push(`[Imported commits](https://github.com/${fullName}/commits?author=${OWNER})`);
+    for (const item of relanded.filter((pull) => pull.key === key)) evidence.push(prLink(fullName, item.upstream));
+    return `| [${fullName}](https://github.com/${fullName}) | ${stars.toLocaleString("en-US")} | ${prs} | ${evidence.join(" · ")} |`;
+  }),
+  "",
+];
+const smaller = contributions.filter((project) => !project.featured);
 const index = [
   "# Open source contributions",
   "",
@@ -527,17 +559,15 @@ const index = [
   "",
   "## Accepted changes",
   "",
-  "| Repository | Accepted | Evidence |",
-  "| --- | ---: | --- |",
-  ...contributions.map(({ fullName, prs }) => {
-    const key = fullName.toLowerCase();
-    const evidence = [];
-    if (mergedPulls.has(key)) evidence.push(`[Merged PRs](https://github.com/${fullName}/pulls?q=is%3Apr+is%3Amerged+author%3A${OWNER})`);
-    if (key === "react/react-native") evidence.push(`[Imported commits](https://github.com/${fullName}/commits?author=${OWNER})`);
-    for (const item of relanded.filter((pull) => pull.key === key)) evidence.push(prLink(fullName, item.upstream));
-    return `| [${fullName}](https://github.com/${fullName}) | ${prs} | ${evidence.join(" · ")} |`;
-  }),
-  "",
+  ...acceptedTable(contributions.filter((project) => project.featured)),
+  ...(smaller.length ? [
+    "<details>",
+    `<summary>${smaller.length} more repositories</summary>`,
+    "",
+    ...acceptedTable(smaller),
+    "</details>",
+    "",
+  ] : []),
   "## Changes merged through another PR",
   "",
   "| Repository | My PR | Merged PR | What carried over |",
@@ -549,9 +579,12 @@ const index = [
   "",
   "Meta imported my React Native fixes for [iOS resource bundles](https://github.com/react/react-native/commit/d45fc2d2895057cec5acbd857a2150d10b35a378) and [URL parameter sorting](https://github.com/react/react-native/commit/778fef746dd8bc6585b5c01556ab8c625ae0d967) directly.",
   "",
-  "## Open pull requests",
+  "<details>",
+  `<summary>${Object.values(openPulls).flat().length} open pull requests</summary>`,
   "",
   ...Object.entries(openPulls).map(([repo, numbers]) => `- **${repo}** ${numbers.map((n) => prLink(repo, n)).join(" · ")}`),
+  "",
+  "</details>",
   "",
   "## Other contributions",
   "",

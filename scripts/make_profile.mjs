@@ -83,28 +83,36 @@ const SKILLS = [
   ['Infrastructure & tools', [['Kubernetes', 'kubernetes'], ['GitHub Actions', 'githubactions'], ['RunPod', 'runpod'], ['Modal', 'modal'], ['AWS', 'amazonwebservices'], ['GitHub', 'github'], ['Codex', 'openai'], ['Claude Code', 'claude'], ['Vercel', 'vercel'], ['Railway', 'railway'], ['Render', 'render'], ['Netlify', 'netlify']]],
 ];
 
-const UNLISTED = ['Emanuele-web04/synara'];
+const extras = {
+  'openclaw/openclaw': { pkg: 'openclaw' },
+  'affaan-m/ecc': { image: 'logos/ecc.png' },
+  'sharkdp/bat': { glyph: 'square-terminal' },
+  'pixijs/pixijs': { pkg: 'pixi.js' },
+  'ianstormtaylor/slate': { pkg: 'slate' },
+  'e2e-inc/e2e': { pkg: 'e2e' },
+};
 
 const contributions = readJson('contrib/contributions.json');
 const mergeRate = readJson('contrib/merge-rate.json');
 const activity = readJson('ai-stats.json');
+const merged = sum(contributions.map(({ prs }) => prs));
+const openCount = Object.values(mergeRate.openPulls).flat().length;
+const byRepo = new Map(LIBRARIES.map((library) => [library.repo.toLowerCase(), library]));
+const libraries = contributions.filter(({ featured }) => featured).map(({ fullName, prs, stars, image, featured }) => {
+  const key = fullName.toLowerCase();
+  const metadata = byRepo.get(key) ?? extras[key];
+  return {
+    prs, stars, avatar: image, name: featured.name, ...metadata,
+    detail: metadata?.users ? `Used by ${metadata.users.join(', ')}` : featured.detail ?? fullName,
+  };
+});
+const otherCount = contributions.length - libraries.length;
+const featuredPackages = new Set(libraries.flatMap(({ pkg }) => pkg ? [pkg] : []));
 const [betterFullstack, awesomeEffect, downloads] = await Promise.all([
   github(`repos/${OWNER}/Better-Fullstack`),
   github(`repos/${OWNER}/awesome-effect`),
-  Promise.all(LIBRARIES.map(({ pkg }) => weeklyDownloads(pkg))),
+  Promise.all([...featuredPackages].map(weeklyDownloads)),
 ]);
-
-const merged = sum(contributions.map(({ prs }) => prs));
-const openCount = Object.values(mergeRate.openPulls).flat().length;
-const byRepo = new Map(contributions.map((repo) => [repo.fullName.toLowerCase(), repo]));
-const libraries = LIBRARIES
-  .flatMap((library) => {
-    const repo = byRepo.get(library.repo.toLowerCase());
-    return repo ? [{ ...library, prs: repo.prs, stars: repo.stars }] : [];
-  })
-  .sort((a, b) => b.prs - a.prs || b.stars - a.stars);
-const libraryRepos = new Set(libraries.map(({ repo }) => repo.toLowerCase()));
-const others = contributions.filter(({ fullName }) => !libraryRepos.has(fullName.toLowerCase()));
 
 const starCount = (stars, right, y, size = 13) => {
   const label = compact(stars), start = right - measure(MEDIUM, label, size);
@@ -305,34 +313,28 @@ for (const layout of LAYOUTS) {
   y += 44 + report.height;
   const starsX = x + 150, prsX = x + 268, usersX = x + 330;
   const columns = wide
-    ? [['Repository', x, 'start'], ['GitHub stars', starsX, 'start'], ['Accepted PRs', prsX, 'middle'], ['Used by', usersX, 'start']]
+    ? [['Repository', x, 'start'], ['GitHub stars', starsX, 'start'], ['Accepted PRs', prsX, 'middle'], ['Highlights', usersX, 'start']]
       .map(([label, left, anchor]) => text(label, left, y + 12, 12.5, { font: MEDIUM, fill: COLOR.soft, anchor })).join('')
     : '';
   if (wide) y += 22;
   const rowHeight = wide ? 29 : 52;
   const rows = libraries.map((library, i) => {
-    const rowTop = y + i * rowHeight, baseline = rowTop + (wide ? 19.5 : 22), users = library.users.join(', ');
-    const logo = library.image
-      ? picture(asset(library.image), x, baseline - 13.5, 17, 17, 4, `library${i}`)
-      : icon(library.glyph, x, baseline - 13.5, 17, library.brand ?? COLOR.text);
+    const rowTop = y + i * rowHeight, baseline = rowTop + (wide ? 19.5 : 22);
+    const logo = library.glyph
+      ? icon(library.glyph, x, baseline - 13.5, 17, library.brand ?? COLOR.text)
+      : picture(library.image ? asset(library.image) : library.avatar, x, baseline - 13.5, 17, 17, 4, `library${i}`);
     const cells = wide
-      ? `${text(compact(library.stars), starsX, baseline, 13, { font: MEDIUM, fill: COLOR.soft })}${text(String(library.prs), prsX, baseline, 14, { font: BOLD, anchor: 'middle' })}${text(users, usersX, baseline, 13, { fill: COLOR.soft })}`
-      : `${starCount(library.stars, right - 66, baseline)}${text(plural(library.prs, 'PR'), right, baseline, 13, { font: BOLD, anchor: 'end' })}${text(`Used by ${users}`, x, baseline + 19, 12, { fill: COLOR.soft })}`;
+      ? `${text(compact(library.stars), starsX, baseline, 13, { font: MEDIUM, fill: COLOR.soft })}${text(String(library.prs), prsX, baseline, 14, { font: BOLD, anchor: 'middle' })}${text(library.detail, usersX, baseline, 13, { fill: COLOR.soft })}`
+      : `${starCount(library.stars, right - 66, baseline)}${text(plural(library.prs, 'PR'), right, baseline, 13, { font: BOLD, anchor: 'end' })}${text(library.detail, x, baseline + 19, 12, { fill: COLOR.soft })}`;
     return `${line(x, rowTop, w)}${logo}${text(library.name, x + 26, baseline, 14, { font: BOLD, track: -0.01 })}${cells}`;
   }).join('');
 
   y += libraries.length * rowHeight;
-  const teased = others
-    .filter(({ fullName }) => !UNLISTED.includes(fullName))
-    .sort((a, b) => b.stars - a.stars)
-    .filter((repo, at, all) => all.findIndex(({ image }) => image === repo.image) === at)
-    .slice(0, 6);
-  const logos = teased.map(({ image }, i) => picture(image, right - 26 - (teased.length - i) * 25, y + 13, 19, 19, 5, `more${i}`)).join('');
-  const more = `${line(x, y, w)}${text(`${others.length} more repos · ${openCount} open PRs`, x, y + 27, 14, { font: BOLD, track: -0.01 })}${logos}${icon('arrow-right', right - 16, y + 14.5, 16, COLOR.text)}`;
+  const more = `${line(x, y, w)}${text(`${otherCount} more repositories · ${openCount} open PRs`, x, y + 27, 14, { font: BOLD, track: -0.01 })}${icon('arrow-right', right - 16, y + 14.5, 16, COLOR.text)}`;
 
   publish('contributions', layout, {
     height: y + 32 + layout.bottom,
-    title: `${merged} accepted changes across ${contributions.length} repositories. ${mergeRate.rate}% acceptance rate. Excludes withdrawals, duplicates, stale closures and rewrites. ${npm} weekly npm downloads across the listed libraries. 3 confirmed vulnerabilities reported in Effect, one rated high severity. ${libraries.map(({ name, prs, users }) => `${name}: ${plural(prs, 'PR')}, used by ${users.join(', ')}`).join('. ')}.`,
+    title: `${merged} accepted changes across ${contributions.length} repositories. ${mergeRate.rate}% acceptance rate. Excludes withdrawals, duplicates, stale closures and rewrites. ${npm} weekly npm downloads across the listed libraries. 3 confirmed vulnerabilities reported in Effect, one rated high severity. ${libraries.map(({ name, prs, detail }) => `${name}: ${plural(prs, 'PR')}. ${detail}`).join('. ')}.`,
     body: `${head.svg}${summary}${adopters}${security}${columns}${rows}${more}`,
   });
 }
